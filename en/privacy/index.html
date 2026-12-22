@@ -2,7 +2,7 @@
 <style>:root{color-scheme:light dark;--fg:#1d1d1f;--muted:#6e6e73;--bg:#fbfaf7;--rule:#e5e2db}@media (prefers-color-scheme:dark){:root{--fg:#f2f2f2;--muted:#a1a1a6;--bg:#161616;--rule:#2c2c2e}}
 body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.7 -apple-system,"PingFang SC","Helvetica Neue",sans-serif}main{max-width:640px;margin:0 auto;padding:40px 20px 64px}
 h1{font-size:28px;line-height:1.3;margin:0 0 4px}h2{font-size:19px;margin:32px 0 8px}p,li{margin:6px 0}ul{padding-left:1.2em}.muted{color:var(--muted);font-size:15px}hr{border:0;border-top:1px solid var(--rule);margin:32px 0}</style></head>
-<body><main><h1>Privacy</h1><p class="muted">ReadWhale · Updated December 19, 2026</p>
+<body><main><h1>Privacy</h1><p class="muted">ReadWhale · Updated December 22, 2026</p>
 <h2>Your library stays on your devices</h2>
 <p>Articles, highlights, notes, reading notes, new words and reading progress are saved on your device; with Sync on, also in an iCloud Drive folder you choose. Our server never sees them.</p>
 <h2>No account</h2>
@@ -25,14 +25,17 @@ h1{font-size:28px;line-height:1.3;margin:0 0 4px}h2{font-size:19px;margin:32px 0
 <li><b>Your own model</b>: text goes straight from the app to the provider you chose, not through our server; your API key is kept only in this device's keychain.</li>
 </ul>
 <h2>Saving web pages</h2>
-<p>The app opens the page on your device to extract the text. Neither the address nor the page is sent to our server.</p>
+<p>The app opens the page on your device to extract the text. The page isn't sent to our server, and neither is its address unless you report it (see the next section).</p>
+<h2>Reporting a page that couldn't be read</h2>
+<p>When a page can't be read or its text is wrong, you can choose Report to Developer. Before sending, the app shows everything that will be sent: the address (without anything after “?” or “#”; you can also send only the site), which kind of problem it is, how the page was read, the app version and the device type (such as iPhone). It never includes the article's text, your highlights or notes, or the device token. Nothing is sent unless you tap Send.</p>
+<p>The server keeps only this and the date, not who sent it, so a report can't be looked up or deleted by person. Reports are deleted automatically after 90 days and are used only to improve how pages are read.</p>
 <h2>Browser extension (Chrome, Edge)</h2>
 <p>Only when you click the ReadWhale button in the toolbar or press its shortcut does the extension read the current tab's title, address, text and image addresses, and hand them straight to ReadWhale on the same Mac. This stays inside the computer (127.0.0.1); it never goes through our server or any third party.</p>
 <p>In the browser the extension keeps only a randomly generated pairing key, to confirm it is talking to your own ReadWhale. It doesn't read your browsing history, doesn't read pages in the background, collects no personal information and has no analytics or ad code. Once a page is in ReadWhale, it is kept only on your devices like any other article (see “Your library stays on your devices” above).</p>
 <h2>Downloading reading fonts</h2>
 <p>When you choose a font in reading settings that is not on your device (such as Source Han Serif for Traditional Chinese, Nanum Myeongjo or LXGW WenKai), the app downloads the font file from our server. The request carries no device token and no article text, and the server does not record who downloaded it.</p>
 <h2>Network addresses</h2>
-<p>To prevent abuse, the server limits requests and new device tokens per day by network address. The addresses used for counting are kept only as hashes and deleted within two days.</p>
+<p>To prevent abuse, the server limits requests, and new device tokens and reports per day, by network address. The addresses used for counting are kept only as hashes and deleted within two days.</p>
 <h2>No ads, no third-party analytics</h2>
 <p>ReadWhale has no ads and uses no third-party analytics or tracking. If you test with TestFlight, Apple collects crash reports and the feedback you send and passes them to us.</p>
 <h2>Contact</h2>
