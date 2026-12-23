@@ -10,27 +10,28 @@ function turn(c, n) {
   const narrow = getComputedStyle(c).position === 'relative', by = Math.max(0, Math.min(y - page.clientHeight * (narrow ? .3 : .36), roll.scrollHeight - page.clientHeight));
   roll.style.setProperty('--y', `${-by}px`); c.classList.toggle('deep', by > 60);
 }
-export const placed = () => { cases.forEach((c) => c.hidden || turn(c, $('.n.on', c)?.dataset.n ?? 1)); quizzes.forEach((q) => q.hidden || pull(q, $('.n.on', q)?.dataset.n ?? 1)); };
+export const placed = () => { cases.forEach((c) => c.hidden || turn(c, $('.n.on', c)?.dataset.n ?? 1)); quizzes.forEach((q) => q.hidden || pull(q, $('.n.on', q)?.dataset.n ?? 1)); light(); };
 books.forEach((b, i) => b.addEventListener('click', () => {
   press(books, i); cases.forEach((c, n) => { c.hidden = n !== i; c.classList.remove('quick'); }); const c = cases[i]; c.classList.add('wait'); turn(c, 1); void c.offsetWidth; c.classList.remove('wait');
 }));
 cases.forEach((c) => $$('.n', c).forEach((b) => b.addEventListener('click', () => { c.classList.add('quick'); turn(c, b.dataset.n); })));
 
-// Where the things of a tag line up, by how many they are: x, tilt; and where the others sink to.
-const ROW = { 2: [[30, -3], [70, 3]], 3: [[17, -3], [50, 2], [83, 3]] }, DEEP = [[4, 93], [15, 99], [26, 92], [37, 99], [48, 93], [59, 99], [70, 92], [81, 99], [92, 93], [99, 99]];
+// Where the things of a tag line up, by how many they are: and where the others sink to.
+const ROW = { 2: [30, 70], 3: [17, 50, 83] }, DEEP = [[4, 93], [15, 99], [26, 92], [37, 99], [48, 93], [59, 99], [70, 92], [81, 99], [92, 93], [99, 99]];
 const tags = $('#tags'), kinds = $$('.kinds button'), things = $$('.tide li'), quizzes = $$('.quiz'); tags.classList.add('live');
-/** Follows number `n` of the answer: the thing it comes from lifts, and its line is pulled out under it. */
-function pull(q, n) {
-  $$('.n,.line p', q).forEach((e) => e.classList.toggle('on', e.dataset.n === String(n))); things.forEach((e) => e.classList.toggle('on', e.classList.contains('up') && e.dataset.n === String(n)));
-  // The slip keeps inside the stage; its tip stays under the thing.
-  $$('.line p', q).forEach((p) => { const w = q.clientWidth, at = Number(p.style.getPropertyValue('--at')) / 100 * w, x = Math.max(0, Math.min(at - p.offsetWidth / 2, w - p.offsetWidth)); p.style.left = `${x}px`; p.style.setProperty('--tip', `${Math.max(18, Math.min(at - x, p.offsetWidth - 18))}px`); });
-}
+/** Follows number `n` of the answer: the thing it comes from lights up, and the answer's last line is that thing's own words. */
+function pull(q, n) { $$('.n,.line p', q).forEach((e) => e.classList.toggle('on', e.dataset.n === String(n))); things.forEach((e) => e.classList.toggle('on', e.classList.contains('up') && e.dataset.n === String(n))); }
+/** The light stands on the corner of the answer. */
+const light = () => { const q = quizzes.find((e) => !e.hidden), stage = $('.stage'); stage.style.setProperty('--a', `${q.offsetTop + $('.a', q).offsetTop + ($('.a small', q).offsetHeight ? 2 : -12)}px`); };
+let began = Infinity;
+/** What the AI's light is doing: seconds since it began, and when it starts to read. */
+export const gather = () => ({ orb: $('.orb', tags), all: things, up: things.filter((e) => e.classList.contains('up')), since: (performance.now() - began) / 1000, from: tags.classList.contains('quick') ? .6 : 3.5 });
 function rise(t) {
   press(kinds, t); const up = things.filter((e) => e.dataset.t === String(t)); let u = 0, d = 0;
-  things.forEach((e) => { const on = up.includes(e), [x, y, r] = on ? [ROW[up.length][u][0], 16, ROW[up.length][u++][1]] : DEEP[d++]; e.classList.toggle('up', on); e.style.setProperty('--x', x); e.style.setProperty('--y', y); if (on) e.style.setProperty('--r', `${r}deg`); });
-  quizzes.forEach((q, i) => { q.hidden = i !== t; }); pull(quizzes[t], 1);
+  things.forEach((e) => { const on = up.includes(e), [x, y] = on ? [ROW[up.length][u++], 17] : DEEP[d++]; e.classList.toggle('up', on); e.style.setProperty('--x', x); e.style.setProperty('--y', y); if (on) e.style.setProperty('--r', '0deg'); });
+  quizzes.forEach((q, i) => { q.hidden = i !== t; }); pull(quizzes[t], 1); light();
 }
-kinds.forEach((b, i) => b.addEventListener('click', () => { tags.classList.add('quick'); rise(i); }));
+kinds.forEach((b, i) => b.addEventListener('click', () => { if (b.getAttribute('aria-pressed') === 'true') return; tags.classList.add('quick'); began = performance.now(); rise(i); }));
 quizzes.forEach((q) => $$('.n', q).forEach((b) => b.addEventListener('click', () => pull(q, b.dataset.n))));
 /** Screen `i` was reached (`on`) or left. */
-export function scene(i, on) { if (i === 1 && on) placed(); if (i === 2) { tags.classList.remove('quick'); rise(0); } }
+export function scene(i, on) { if (i === 1 && on) placed(); if (i === 2) { tags.classList.remove('quick'); began = on ? performance.now() : Infinity; rise(0); } }

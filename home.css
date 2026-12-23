@@ -1,4 +1,4 @@
-@font-face{font-family:"RW Song";src:url(fonts/song.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"RW Song";src:url(fonts/song.woff2?v=b0b0b58a14) format("woff2");font-weight:700;font-display:swap}
 :root{color-scheme:light;--ink:#06313a;--soft:#3f646c;--krill:#c23a1f;--water:#f2faf8;--rule:rgba(6,49,58,.14);
 --song:"RW Song","Songti TC","Noto Serif TC",serif;--ui:-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;--read:Charter,"Iowan Old Style",Georgia,serif}
 /* The display font holds only the Traditional pages' characters: the other languages use the system's own. */
