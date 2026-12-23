@@ -1,6 +1,6 @@
 // The same sea on the other pages: <canvas class="sea" data-water="day|green|night" data-whale="x,y,length,heading,bend">, places as shares of the
 // canvas (length as a share of its width); data-small has the whale for a narrow page.
-import { seaOn } from './sea.js?v=384c4e8e04';
+import { seaOn } from './sea.js?v=e199e030f5';
 const WATER = { day: [[232, 248, 243], [136, 216, 212], [40, 144, 160]], blue: [[220, 244, 246], [112, 198, 216], [24, 112, 156]], green: [[240, 247, 226], [142, 212, 188], [28, 132, 130]], night: [[6, 66, 80], [4, 40, 58], [2, 18, 32]] };
 const still = matchMedia('(prefers-reduced-motion:reduce)');
 for (const canvas of document.querySelectorAll('canvas.sea')) {
