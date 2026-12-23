@@ -2,19 +2,86 @@
 <html lang="zh-Hant-TW">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ReadWhale：把英文長文讀懂，留進你的知識庫</title>
-<meta name="description" content="在原文裡把英文長句一層層拆開，提問的回答能跳回原句，讀完匯出到 Obsidian。iPhone 與 Mac。">
+<title>ReadWhale：大口收，深深讀的個人知識庫</title>
+<meta name="description" content="文章、書、PDF、影片和 Podcast 文字稿，大口收進同一個知識庫。讀不懂就問 AI，讀過的按主題找得回來。iPhone 與 Mac。">
+<meta name="theme-color" content="#e6f4ec">
 <link rel="canonical" href="https://www.gistlab.top/">
-<meta property="og:title" content="ReadWhale：把英文長文讀懂，留進你的知識庫"><meta property="og:description" content="在原文裡把英文長句一層層拆開，提問的回答能跳回原句，讀完匯出到 Obsidian。"><meta property="og:image" content="https://www.gistlab.top/img/icon.png"><meta property="og:url" content="https://www.gistlab.top/"><meta property="og:type" content="website">
-<link rel="icon" href="img/icon.png"><link rel="stylesheet" href="site.css">
+<meta property="og:title" content="ReadWhale：大口收，深深讀"><meta property="og:description" content="iPhone 和 Mac 上的個人知識庫。讀不懂就問 AI，讀過的按主題找得回來。"><meta property="og:image" content="https://www.gistlab.top/img/library.jpg"><meta property="og:url" content="https://www.gistlab.top/"><meta property="og:type" content="website">
+<link rel="icon" href="img/icon.png"><link rel="preload" href="fonts/song.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="home.css">
 <script src="demo.js" type="module"></script>
 </head>
 <body>
-<header class="wrap top"><a class="brand" href="./"><img src="img/icon.png" alt="">ReadWhale</a><a href="#compare">和其他工具比較</a><a href="support/">使用說明</a></header>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+<linearGradient id="gt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a9a72"/><stop offset="1" stop-color="#1c6646"/></linearGradient>
+<path id="tail" d="M334 122C362 90 422 68 482 62 552 56 622 40 668 0 642 80 582 170 482 202 422 220 388 250 382 310 378 370 396 430 432 520L236 520C272 430 290 370 286 310 280 250 246 220 186 202 86 170 26 80 0 0 46 40 116 56 186 62 246 68 306 90 334 122Z"/>
+</defs></svg>
+
+<header class="top"><a class="brand" href="./"><img src="img/icon.png" alt="">ReadWhale</a><nav><a href="#compare">和其他工具比較</a><a href="support/">使用說明</a></nav></header>
 <main>
-<section class="wrap opening">
-<h1>每個字都認得，<br>這句還是讀不懂？</h1>
-<p class="lead">ReadWhale 在原文裡把長句拆開，用中文告訴你每一段在說什麼。試試下面這句。</p>
+<section class="sky">
+<div class="say">
+<h1>大口收，<br>深深讀。</h1>
+<p>ReadWhale 是 iPhone 和 Mac 上的個人知識庫。什麼都先收進來，讀不懂就問 AI，讀過的按主題找得回來。</p>
+<a class="get" href="https://apps.apple.com/app/id6832546756">到 App Store 免費下載</a>
+</div>
+<svg class="tail" viewBox="0 0 668 520" aria-hidden="true"><use href="#tail" fill="url(#gt)"/></svg>
+<div class="falling" aria-hidden="true">
+<div class="card web" style="--x:50;--y:14;--r:-7;--d:1.25"><small>網頁文章</small><b lang="en">Walking</b><span>梭羅</span><i></i><i></i><i></i></div>
+<div class="card book" style="--x:86;--y:10;--r:9;--d:.9"><small>電子書</small><b lang="en">Walden</b><span>梭羅</span></div>
+<div class="card kindle" style="--x:67;--y:8;--r:4;--d:1.6"><small>Kindle 劃線</small><p><mark>一停下腳步，我的思考也跟著停了。</mark></p><span>盧梭《懺悔錄》</span></div>
+<div class="card pod" style="--x:47;--y:62;--r:5;--d:1.05"><small>Podcast 文字稿</small><b>散步與靈感</b><svg viewBox="0 0 150 26"><path d="M3 11v4M10 7v12M17 3v20M24 9v8M31 5v16M38 10v6M45 2v22M52 8v10M59 11v4M66 6v14M73 3v20M80 9v8M87 11v4M94 5v16M101 8v10M108 2v22M115 10v6M122 7v12M129 11v4M136 5v16M143 10v6"/></svg></div>
+<div class="card pdf" style="--x:87;--y:52;--r:-8;--d:1.4"><small>PDF 論文</small><b lang="en">Give Your Ideas Some Legs</b><i></i><i></i><i></i><i></i></div>
+<div class="card weread" style="--x:62;--y:43;--r:-4;--d:.8"><small>微信讀書劃線</small><p>只有走出來的思想，才有價值。</p><span>尼采</span></div>
+</div>
+<svg class="wave back" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60C180 10 340 10 520 52S880 110 1060 62 1340 20 1440 50V120H0Z"/></svg>
+<svg class="wave front" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70C160 110 330 112 500 74S840 18 1030 56 1320 104 1440 72V121H0Z"/></svg>
+</section>
+
+<section class="sea shallow" id="collect"><div class="in">
+<div class="head"><h2>讀過的，<br>按主題聚在一起。</h2>
+<p>一本書、一篇論文、一條舊劃線，講的是同一件事，就放進同一個主題。標籤可以讓 AI 建議，要點也由它整理，每一點都說得出是誰講的。</p></div>
+<div class="topic">
+<div class="tag"><h3>#散步</h3><span>6 個來源</span></div>
+<ol class="points">
+<li><button type="button" data-src="kindle weread" aria-pressed="true">腳在動，腦袋才跟著動<em>2 個來源</em></button></li>
+<li><button type="button" data-src="pdf" aria-pressed="false">實驗也發現，走路時更容易冒出新點子<em>1 個來源</em></button></li>
+<li><button type="button" data-src="web book" aria-pressed="false">散步是離開日常，不是運動<em>2 個來源</em></button></li>
+</ol>
+<ul class="from">
+<li data-id="web"><small>網頁文章</small><b lang="en">Walking</b><span>梭羅</span></li>
+<li data-id="book"><small>電子書</small><b lang="en">Walden</b><span>梭羅</span></li>
+<li data-id="pdf"><small>PDF 論文</small><b lang="en">Give Your Ideas Some Legs</b><span lang="en">Oppezzo &amp; Schwartz</span></li>
+<li data-id="kindle"><small>Kindle 劃線</small><b>懺悔錄</b><span>盧梭</span></li>
+<li data-id="weread"><small>微信讀書劃線</small><b>偶像的黃昏</b><span>尼采</span></li>
+<li data-id="pod"><small>Podcast 文字稿</small><b>散步與靈感</b><span>示例節目</span></li>
+</ul>
+</div>
+<p class="also">還收得進 RSS、影片文字稿、Apple Books 的劃線，和你自己寫的心得。想帶走，隨時匯出 Markdown 到 Obsidian。</p>
+<p class="fine">「#散步」是為這個網頁編的示範，要點由人工撰寫。</p>
+</div></section>
+
+<section class="sea mid" id="ask"><div class="in">
+<div class="desk">
+<div class="sheet source" lang="en">
+<h3>Walking</h3>
+<p>I have met with but one or two persons in the course of my life who understood the art of Walking, that is, of taking walks—who had a genius, so to speak, for <i>sauntering</i>, <mark id="s1" tabindex="-1">which word is beautifully derived “from idle people who roved about the country, in the Middle Ages, and asked charity, under pretense of going <i>à la Sainte Terre</i>,” to the Holy Land, till the children exclaimed, “There goes a <i>Sainte-Terrer</i>,” a Saunterer, a Holy-Lander.</mark></p>
+<p><mark id="s2" tabindex="-1">They who never go to the Holy Land in their walks, as they pretend, are indeed mere idlers and vagabonds; but they who do go there are saunterers in the good sense, such as I mean.</mark></p>
+<p>For every walk is a sort of crusade, preached by some Peter the Hermit in us, <mark id="s3" tabindex="-1">to go forth and reconquer this Holy Land from the hands of the Infidels.</mark></p>
+</div>
+<div class="side"><div class="call"><h2>讀到一半卡住，<br>就問它。</h2>
+<p>像身邊坐著一個剛讀完同一篇的人。你可以一直追問，它說的每一句，都能點回原文對質。</p></div>
+<div class="chat">
+<p class="q">梭羅為什麼說真正的散步者像去聖地的人？</p>
+<p class="a">梭羅借用「saunterer」（散步者）一詞的詞源來說明：這個詞來自中世紀那些「假裝去聖地（à la Sainte Terre）」而四處流浪乞討的人，孩子們便喊他們「Sainte-Terrer」，也就是去聖地的人<button type="button" data-to="s1" aria-label="出處 1">1</button>。在他看來，真正去聖地的人才是他所說的那種散步者，不去的人只是遊手好閒的流浪漢<button type="button" data-to="s2" aria-label="出處 2">2</button>。所以每次散步都像一場十字軍遠征，要「出發去從異教徒手中奪回這片聖地」<button type="button" data-to="s3" aria-label="出處 3">3</button>。</p>
+<p class="hint">點黃色編號，看它依據哪一句</p>
+</div></div></div>
+<p class="also">動手讀之前，先看它寫的導讀。讀完了，讓它出幾題考考你。</p>
+<p class="fine">問答取自 App 的實際畫面，為網頁重新排版；原文有節錄，編號對應的句子由我們標出。AI 會出錯，所以出處一定要能查。</p>
+</div></section>
+
+<section class="sea low" id="english"><div class="in">
+<div class="head"><h2>遇到英文長句，<br>拆開來讀。</h2>
+<p>知識庫裡有英文也不怕。點一個詞，看它在這句話裡的意思；句子太長，就一層層拆。</p></div>
 <p class="sentence" lang="en"><span class="k0">The proposal that the committee, after months of debate, finally approved</span> <span class="k1">was rejected by the very people it was intended to help,</span> <span class="k2">not because they opposed its goals,</span> <span class="k3">but because no one had explained how it would affect them.</span></p>
 <ul class="parts" aria-live="polite">
 <li class="k0"><i>The proposal that…</i><b>委員會辯論數月後終於通過的那項提案</b></li>
@@ -23,39 +90,35 @@
 <li class="k3"><i>but because no…</i><b>而是因為沒人向他們說明提案會怎樣影響他們</b></li>
 </ul>
 <div class="whole"><button type="button" id="back" hidden>回到整句</button><button type="button" id="meaning" aria-expanded="false" hidden>讀完再看：整句意思</button><output data-text="委員會辯論了幾個月才終於通過的那項提案，卻被它本想幫助的那些人否決了；不是因為他們反對提案的目標，而是因為沒有人向他們說明提案會怎樣影響他們。"></output></div>
-<div class="act"><a class="get" href="https://apps.apple.com/app/id6832546756">到 App Store 下載</a><span class="small">免費開始，不用註冊。這一句來自 App 內建的示範文章。</span></div>
-</section>
-
-<section class="cite"><div class="wrap">
-<div><h2>AI 怎麼說，<br>回到原句就能查</h2>
-<p>讀之前先看導讀，讀的時候直接提問。回答裡的 <span class="mark">1</span> 就是出處，點一下會跳到它引用的那段原文，AI 有沒有說錯，你自己看得出來。</p></div>
-<img src="img/ask.jpg" width="720" height="1564" alt="在梭羅的〈Walking〉裡提問「作者的核心論證是什麼？」，回答帶有五個可以點的原文引用" loading="lazy">
 </div></section>
 
-<section class="wrap keep">
-<img src="img/topics.jpg" width="720" height="1564" alt="主題頁：文章依認知科學、記憶、注意力等標籤歸在一起" loading="lazy">
-<div><h2>讀過的，之後找得到</h2>
-<dl>
-<dt>收進來</dt><dd>網頁文章、EPUB、PDF、RSS，影片和 Podcast 的文字稿，還有 Kindle、Apple Books 的劃線。</dd>
-<dt>按主題放在一起</dt><dd>加上標籤，同一主題的文章和劃線就會聚在一起，AI 可以幫你整理要點，每一點都附出處。</dd>
-<dt>帶去 Obsidian</dt><dd>匯出 Markdown，劃線和筆記一起帶走。備份和匯出不需要訂閱。</dd>
-<dt>留在自己手上</dt><dd>文庫存在你的裝置上，透過你自己的 iCloud 雲碟同步。使用 AI 時才會傳送相關文字，第一次會先說明傳了什麼、傳到哪裡。</dd>
-</dl></div>
+<section class="sea deep" id="agent">
+<svg class="whale" viewBox="0 0 1000 400" aria-hidden="true"><defs><linearGradient id="wb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f7d5e"/><stop offset=".62" stop-color="#0f3a2b"/><stop offset="1" stop-color="#061a14"/></linearGradient></defs>
+<path fill="url(#wb)" d="M38 214C44 128 178 74 352 78 520 82 640 132 742 170 806 193 850 186 884 150 900 118 930 92 972 84 968 122 950 156 926 182 954 200 976 228 982 262 942 258 906 240 880 214 836 232 790 240 742 246 640 290 520 334 372 334 190 334 44 300 38 214Z"/>
+<path fill="#0b2f23" d="M352 296C380 330 432 362 496 368 482 334 456 304 424 284Z"/>
+<path fill="none" stroke="#5faa86" stroke-opacity=".35" stroke-width="3" stroke-linecap="round" d="M44 232C110 262 200 270 292 258M58 256C120 284 210 292 300 278M84 280C140 302 220 310 304 298"/>
+<circle cx="268" cy="206" r="7" fill="#f2cf5b"/></svg>
+<div class="in"><h2>再往下，<br>有個 Agent 正在長大。</h2>
+<p class="type"><span>我讀過的東西裡，誰說過走路能幫助思考？</span></p>
+<p>以後你只要開口，它會替你翻遍文庫，讀完再回來回答，每一點都帶著出處。敬請期待。</p>
+<p class="fine">還在開發，上線時間未定。請依現在已有的功能決定要不要訂閱。</p></div>
 </section>
 
-<section class="wrap plain">
-<div><h2>怎麼收費</h2><ul>
-<li><b>不訂閱：</b>文庫可放 20 條，閱讀、劃線、匯出都能用，每月有少量 AI 次數。</li>
-<li><b>Plus：</b>文庫不限條數，AI 次數更多，也可以接上自己的模型，解鎖不限主題和跨篇提問。</li>
-<li><b>Pro：</b>AI 額度大得多，主題不限並自動整理。年付可先試用 7 天。</li></ul>
-<p class="small">價格依你所在地區的 App Store 顯示。訂閱到期後，已有的文章照常閱讀和匯出。</p></div>
-<div id="compare"><h2>先別下載，如果你</h2><ul>
-<li>需要 Android、Windows 或網頁版。目前只有 iPhone 和 Mac。</li>
-<li>只想存連結、偶爾翻翻。專門的稍後讀工具會更輕便。</li>
-<li>需要 AI 每次都對。它會出錯，所以我們讓你能回到原文檢查。</li></ul>
-<p>還在比較？看看和 <a href="compare/cubox/">Cubox</a>、<a href="compare/readwise-reader/">Readwise Reader</a> 的差別。</p>
-<p class="small">目前可在台灣、香港、澳門、新加坡、馬來西亞、美國、加拿大、英國、澳洲和紐西蘭的 App Store 下載。</p></div>
+<section class="shore" id="compare">
+<svg class="wave up" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70C160 110 330 112 500 74S840 18 1030 56 1320 104 1440 72V0H0Z"/></svg>
+<div class="in">
+<h2>先免費下水。</h2>
+<div class="plans">
+<div><h3>不訂閱</h3><p>文庫放 20 條。閱讀、劃線、同步、匯出都能用，每月有少量 AI 次數。</p></div>
+<div><h3>Plus</h3><p>文庫不限條數，AI 次數更多。接上自己的模型，就能跨篇提問、主題不限。</p></div>
+<div><h3>Pro</h3><p>AI 額度大得多，可以跨篇提問，主題不限並自動整理。年付先試用 7 天。</p></div>
+</div>
+<p class="act"><a class="get" href="https://apps.apple.com/app/id6832546756">到 App Store 免費下載</a><span>不用註冊。價格依你所在地區的 App Store 顯示。</span></p>
+<div class="honest"><h3>有些人不適合</h3>
+<p>需要 Android、Windows 或網頁版，這裡都沒有。想要雙向連結和知識圖譜，這裡也沒有。還在比較的話，看看我們和 <a href="compare/cubox/">Cubox</a>、<a href="compare/readwise-reader/">Readwise Reader</a> 差在哪，缺點也寫了。</p></div>
+<p class="fine">目前可在台灣、香港、澳門、新加坡、馬來西亞、美國、加拿大、英國、澳洲和紐西蘭的 App Store 下載。</p>
+</div>
 </section>
 </main>
-<footer><div class="wrap"><span>ReadWhale</span><a href="compare/cubox/">和 Cubox 比較</a><a href="compare/readwise-reader/">和 Readwise Reader 比較</a><a href="support/">使用說明</a><a href="privacy/">隱私說明</a></div></footer>
+<footer><svg class="tail" viewBox="0 0 668 520" aria-hidden="true"><use href="#tail" fill="url(#gt)"/></svg><svg class="wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70C160 110 330 112 500 74S840 18 1030 56 1320 104 1440 72V121H0Z"/></svg><div class="links"><span>ReadWhale</span><a href="compare/cubox/">和 Cubox 比較</a><a href="compare/readwise-reader/">和 Readwise Reader 比較</a><a href="support/">使用說明</a><a href="privacy/">隱私說明</a></div></footer>
 </body></html>

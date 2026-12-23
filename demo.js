@@ -33,3 +33,27 @@ if (typeof document !== 'undefined') {
   meaning.onclick = () => { const on = !out.textContent; out.textContent = on ? out.dataset.text : ''; meaning.textContent = on ? '收起整句意思' : '讀完再看：整句意思'; meaning.setAttribute('aria-expanded', on); };
   show(null);
 }
+
+// The citations: a number shows the sentence it came from.
+const cites=[...document.querySelectorAll('.a button')];
+const cite=(b,focus)=>{
+  for(const x of cites){const on=x===b;x.setAttribute('aria-pressed',on);document.getElementById(x.dataset.to).classList.toggle('on',on);}
+  const m=document.getElementById(b.dataset.to);
+  if(focus){m.focus({preventScroll:true});m.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});}
+};
+for(const b of cites)b.onclick=()=>cite(b,true);
+if(cites.length)cite(cites[0],false);
+
+// A topic's points light up the sources they came from.
+const points=[...document.querySelectorAll('.points button')];
+const light=b=>{for(const x of points)x.setAttribute('aria-pressed',x===b);const on=b.dataset.src.split(' ');for(const li of document.querySelectorAll('.from li'))li.classList.toggle('on',on.includes(li.dataset.id));};
+for(const b of points)b.onclick=()=>light(b);
+if(points.length)light(points[0]);
+
+// Scrolling sinks what floats above the water. Nothing moves for readers who asked for less motion.
+const sky=document.querySelector('.sky');
+if(sky&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  let due=false;
+  const sink=()=>{due=false;sky.style.setProperty('--s',Math.min(1,Math.max(0,scrollY/sky.offsetHeight)).toFixed(4));};
+  addEventListener('scroll',()=>{if(!due){due=true;requestAnimationFrame(sink);}},{passive:true});sink();
+}
