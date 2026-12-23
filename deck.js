@@ -1,6 +1,6 @@
 // The home page's four screens. main scrolls sideways; `at` (0 to 3) says where it is, and the water, the whale under it and the threads follow from it.
-import { seaOn } from './sea.js?v=e199e030f5';
-import { placed, scene as staged, gather } from './scenes.js?v=e199e030f5';
+import { seaOn } from './sea.js?v=731f9f0f59';
+import { placed, scene as staged, gather } from './scenes.js?v=731f9f0f59';
 const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
 const main = $('main'), slides = $$('.slide'), tabs = $$('.dock nav a'), krill = $('#krill'), ctx = krill.getContext('2d'), root = document.documentElement;
 const still = matchMedia('(prefers-reduced-motion:reduce)'), small = matchMedia('(max-width:760px) and (min-height:481px),(max-aspect-ratio:1/1)');
