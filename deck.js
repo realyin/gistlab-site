@@ -1,5 +1,6 @@
 // The home page's four screens. main scrolls sideways; `at` (0 to 3) says where it is, and the water, the whale under it and the words that swim follow from it.
 import { seaOn, onWhale } from './sea.js';
+import { placed, scene } from './scenes.js';
 const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
 const main = $('main'), slides = $$('.slide'), tabs = $$('.dock nav a'), krill = $('#krill'), ctx = krill.getContext('2d'), root = document.documentElement;
 const still = matchMedia('(prefers-reduced-motion:reduce)'), small = matchMedia('(max-width:760px) and (min-height:481px),(max-aspect-ratio:1/1)');
@@ -34,7 +35,7 @@ function streams(pose, time) {
     } });
 }
 /** Each screen after the first plays a short scene once it is reached, then stays; `since` says when it began. */
-const since = [0, 0, 0, 0], play = () => slides.forEach((s, i) => { if (!i || still.matches) return s.classList.remove('wait'); const off = Math.abs(at - i); if (off > .95) s.classList.add('wait'); else if (off < .4 && (s.classList.contains('wait') || !since[i])) { s.classList.remove('wait'); since[i] = performance.now() / 1000; } });
+const since = [0, 0, 0, 0], play = () => slides.forEach((s, i) => { if (!i || still.matches) { s.classList.remove('wait'); if (i && !since[i]) scene(i, since[i] = 1, true); return; } const off = Math.abs(at - i); if (off > .95) { if (!s.classList.contains('wait')) scene(i, false); s.classList.add('wait'); } else if (off < .4 && (s.classList.contains('wait') || !since[i])) { s.classList.add('wait'); scene(i, true); since[i] = 1; requestAnimationFrame(() => requestAnimationFrame(() => { if (Math.abs(at - i) < .95) s.classList.remove('wait'); })); } });
 function frame(ms) {
   if (!sea) return; const time = still.matches ? 6 : ms / 1000; if (!born) born = time;
   // A device that cannot keep up gets coarser water, not a stuttering page.
@@ -48,7 +49,7 @@ function moved() {
   at = clamp(main.scrollLeft / main.clientWidth, 0, 3); const now = Math.round(at); document.body.classList.toggle('under', at > 2.5);
   tabs.forEach((a, n) => n === now ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); play(); if (still.matches) frame(0);
 }
-function sized() { W = innerWidth; H = innerHeight; ratio = clamp(devicePixelRatio || 1, 1, 2); krill.width = W * ratio; krill.height = H * ratio; moved(); }
+function sized() { W = innerWidth; H = innerHeight; ratio = clamp(devicePixelRatio || 1, 1, 2); krill.width = W * ratio; krill.height = H * ratio; placed(); moved(); }
 
 main.addEventListener('scroll', moved, { passive: true });
 tabs.forEach((a, i) => a.addEventListener('click', (e) => { e.preventDefault(); go(i); history.replaceState(null, '', a.hash); })); $('.next').addEventListener('click', () => go(Math.round(at) + 1));
