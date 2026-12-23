@@ -35,7 +35,7 @@ function streams(pose, time) {
     } });
 }
 /** Each screen after the first plays a short scene once it is reached, then stays; `since` says when it began. */
-const since = [0, 0, 0, 0], play = () => slides.forEach((s, i) => { if (!i || still.matches) { s.classList.remove('wait'); if (i && !since[i]) scene(i, since[i] = 1, true); return; } const off = Math.abs(at - i); if (off > .95) { if (!s.classList.contains('wait')) scene(i, false); s.classList.add('wait'); } else if (off < .4 && (s.classList.contains('wait') || !since[i])) { s.classList.add('wait'); scene(i, true); since[i] = 1; requestAnimationFrame(() => requestAnimationFrame(() => { if (Math.abs(at - i) < .95) s.classList.remove('wait'); })); } });
+const since = [0, 0, 0, 0], play = () => slides.forEach((s, i) => { if (!i || still.matches) { s.classList.remove('wait'); if (i && !since[i]) scene(i, since[i] = 1); return; } const off = Math.abs(at - i); if (off > .95) { if (!s.classList.contains('wait')) scene(i, false); s.classList.add('wait'); } else if (off < .4 && (s.classList.contains('wait') || !since[i])) { s.classList.add('wait'); scene(i, true); since[i] = 1; requestAnimationFrame(() => requestAnimationFrame(() => { if (Math.abs(at - i) < .95) s.classList.remove('wait'); })); } });
 function frame(ms) {
   if (!sea) return; const time = still.matches ? 6 : ms / 1000; if (!born) born = time;
   // A device that cannot keep up gets coarser water, not a stuttering page.
