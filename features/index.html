@@ -7,17 +7,16 @@
 <link rel="canonical" href="https://www.gistlab.top/features/">
 <meta property="og:title" content="ReadWhale 的全部功能"><meta property="og:description" content="能收哪些東西、怎麼整理成主題、怎麼問 AI、怎麼讀英文、怎麼帶走。"><meta property="og:image" content="https://www.gistlab.top/img/share.jpg"><meta property="og:url" content="https://www.gistlab.top/features/"><meta property="og:type" content="website">
 <link rel="icon" href="../img/icon.png"><link rel="preload" href="../fonts/song.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../home.css">
+<script src="../art.js" type="module"></script>
 </head>
 <body>
-<header class="w top"><a class="brand" href="../"><img src="../img/icon.png" alt="" width="32" height="32">ReadWhale</a><nav><a href="../features/" aria-current="page">功能</a><a href="../pricing/">方案</a><a href="../compare/">比較</a><a href="../zh-tw/support/">常見問題</a><a class="dl" href="https://apps.apple.com/app/id6832546756">下載</a></nav></header>
+<header class="w top"><a class="brand" href="../"><img src="../img/icon.png" alt="" width="32" height="32">ReadWhale</a><nav><a href="../">首頁</a><a href="../features/" aria-current="page">功能</a><a href="../pricing/">方案</a><a href="../compare/">比較</a><a href="../zh-tw/support/">常見問題</a><a class="dl" href="https://apps.apple.com/app/id6832546756">下載</a></nav></header>
 <main>
-<div class="head w"><h1>全部功能</h1><p>每一項怎麼用、有什麼限制，都在這一頁。</p></div>
-<div class="feat w">
-<nav class="toc" aria-label="這一頁的內容"><a href="#collect">收集</a><a href="#organize">整理</a><a href="#ask">提問</a><a href="#english">讀英文</a><a href="#keep">帶走</a></nav>
-<div>
-<section id="collect">
-<h2>什麼放得進來</h2>
-<div class="with">
+<div class="head w"><canvas class="sea" data-water="day" data-whale=".72,.55,.5,.32,.45" data-small=".56,.8,.95,.3,.4" aria-hidden="true"></canvas><h1>全部功能</h1><p>每一項怎麼用、有什麼限制，都在這一頁。</p><nav class="toc" aria-label="這一頁的內容"><a href="#collect">收集</a><a href="#organize">整理</a><a href="#ask">提問</a><a href="#english">讀英文</a><a href="#keep">帶走</a></nav></div>
+<div class="feat">
+<section class="w" id="collect">
+<div class="pool"><div class="phone"><img src="../img/app-list.webp" width="660" height="1435" loading="lazy" alt="文章列表裡有網頁、電子書和 PDF。"></div></div>
+<div><h2>什麼放得進來</h2>
 <dl class="rows">
 <div><dt>網頁文章</dt><dd>在 Safari 或任何 App 按「分享」，選 ReadWhale。</dd></div>
 <div><dt>電子書、PDF</dt><dd>從「檔案」選 EPUB 或 PDF，也可以直接用 ReadWhale 打開。</dd></div>
@@ -30,25 +29,23 @@
 <div><dt>其他稍後讀服務</dt><dd>匯出檔（HTML、CSV、JSON）整份匯入，打開時再抓正文。</dd></div>
 <div><dt>自己的心得</dt><dd>在 App 裡直接寫一篇。</dd></div>
 </dl>
-<img src="../img/peek-list.webp" width="1020" height="1190" loading="lazy" alt="文章列表裡有網頁、電子書和 PDF。">
-</div>
 <p class="small">要登入才看得到的網頁，有時抓不到全文。</p>
+</div>
 </section>
-<section id="organize">
-<h2>用標籤分主題</h2>
-<div class="with">
+<section class="w green" id="organize">
+<div class="pool"><div class="phone"><img src="../img/app-topic.webp" width="660" height="1435" loading="lazy" alt="「#散步」主題頁：現在的結論兩條，下面是要點和原句。"></div></div>
+<div><h2>用標籤分主題</h2>
 <dl class="rows">
 <div><dt>標籤就是主題</dt><dd>自己打，或讓 AI 先提幾個，你來挑。</dd></div>
 <div><dt>要點</dt><dd>一個主題兩篇以上，就能整理出要點，每一條附原句。只有一篇這樣說，會標「單篇觀點」。</dd></div>
 <div><dt>讀到哪了</dt><dd>收件箱、稍後讀、在讀、已讀、已歸檔。</dd></div>
 <div><dt>搜尋</dt><dd>文章、標註和對話一起找。</dd></div>
 </dl>
-<img src="../img/peek-topic.webp" width="1020" height="1500" loading="lazy" alt="「#散步」主題頁：現在的結論兩條，下面是要點和原句。">
 </div>
 </section>
-<section id="ask">
-<h2>邊讀邊問</h2>
-<div class="with">
+<section class="w blue" id="ask">
+<div class="pool"><div class="phone"><img src="../img/app-ask.webp" width="660" height="1435" loading="lazy" alt="在 Walking 裡提問，回答裡有三個編號。"></div><div class="phone"><img src="../img/app-jump.webp" width="660" height="1435" loading="lazy" alt="點了編號 1，文章捲到那一句並標出來。"></div></div>
+<div><h2>邊讀邊問</h2>
 <dl class="rows">
 <div><dt>導讀</dt><dd>還沒讀之前，先看這篇在講什麼。</dd></div>
 <div><dt>問一篇</dt><dd>問整篇，或只問反白的那一段，可以一直追問。</dd></div>
@@ -57,34 +54,33 @@
 <div><dt>自測</dt><dd>讀完讓 AI 出幾題。</dd></div>
 <div><dt>存起來</dt><dd>回答可以存成批註，留在文章裡。</dd></div>
 </dl>
-<img src="../img/peek-ask.webp" width="1020" height="1500" loading="lazy" alt="在 Walking 裡提問，回答裡有三個編號。">
-</div>
 <p class="small">文章太長時，只根據跟問題最相關的幾段回答。AI 會答錯，編號偶爾也會對錯句，重要的地方請看原文。</p>
+</div>
 </section>
-<section id="english">
-<h2>不離開文章就看懂</h2>
-<div class="with">
+<section class="w night" id="english">
+<div class="pool"><div class="phone"><img src="../img/app-split.webp" width="660" height="1435" loading="lazy" alt="一句長句拆成五段，每段用同一種顏色標出意思。"></div><div class="phone"><img src="../img/app-word.webp" width="660" height="1435" loading="lazy" alt="點了 sauntering，下面出現它在這句話裡的意思。"></div></div>
+<div><h2>不離開文章就看懂</h2>
 <dl class="rows">
 <div><dt>單字</dt><dd>點一下，看它在這句話裡的意思。</dd></div>
 <div><dt>長句</dt><dd>一層層拆開，看每一塊在說什麼。</dd></div>
 <div><dt>段落</dt><dd>每段下面加上中文對照。</dd></div>
 </dl>
-<img src="../img/word.webp" width="960" height="731" loading="lazy" alt="點了 sauntering，下面出現它在這句話裡的意思。">
-</div>
 <p class="small">拆句是 AI 做的，會拆錯。</p>
+</div>
 </section>
-<section id="keep">
-<h2>你的文庫，你帶得走</h2>
+<section class="w gold" id="keep">
+<div class="pool"><img class="mac" src="../img/app-mac.webp" width="1120" height="720" loading="lazy" alt="Mac 版裡同一個「#散步」主題。"></div>
+<div><h2>你的文庫，你帶得走</h2>
 <dl class="rows">
 <div><dt>存在哪裡</dt><dd>存在你的裝置上，不用註冊。</dd></div>
 <div><dt>iPhone 和 Mac 同步</dt><dd>用你自己的 iCloud 雲碟資料夾。</dd></div>
 <div><dt>Obsidian</dt><dd>匯出成 Markdown，不訂閱也能用。</dd></div>
 <div><dt>完整備份</dt><dd>隨時做一份，換裝置再恢復。</dd></div>
 </dl>
+</div>
 </section>
 </div>
-</div>
-<section class="end w"><h2>先放一篇進來試試</h2><a class="badge" href="https://apps.apple.com/app/id6832546756"><img src="../img/appstore.svg" alt="在 App Store 下載" width="136" height="50"></a></section>
+<section class="end w"><canvas class="sea" data-water="night" data-whale=".72,.52,.5,2.5,-.5" data-small=".55,.72,.9,2.6,-.4" aria-hidden="true"></canvas><h2>先放一篇進來試試</h2><a class="badge" href="https://apps.apple.com/app/id6832546756"><img src="../img/appstore.svg" alt="在 App Store 下載" width="136" height="50"></a></section>
 </main>
 <footer><div class="w"><span>ReadWhale</span><a href="../">首頁</a><a href="../features/" aria-current="page">功能</a><a href="../pricing/">方案</a><a href="../compare/">比較</a><a href="../zh-tw/support/">常見問題</a><a href="../zh-tw/privacy/">隱私說明</a></div></footer>
 </body>
