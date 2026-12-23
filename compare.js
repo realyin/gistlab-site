@@ -7,3 +7,6 @@ for (const b of buttons) b.addEventListener('click', () => show(b.dataset.tool))
 const arrive = () => { const tool = asked(); if (!tool) return; show(tool); document.querySelector('#table').scrollIntoView(); };
 addEventListener('hashchange', arrive);
 group.hidden = false; show('cubox'); arrive();
+// Six rows show at first; without this script all twelve do.
+const rest = document.querySelector('.all-rows'); table.classList.add('short'); rest.hidden = false;
+rest.addEventListener('click', () => { table.classList.remove('short'); rest.hidden = true; const row = table.querySelector('.rest th'); row.tabIndex = -1; row.focus({ preventScroll: true }); });

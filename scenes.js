@@ -25,7 +25,7 @@ function pull(q, n) { $$('.n,.line p', q).forEach((e) => e.classList.toggle('on'
 const light = () => { const q = quizzes.find((e) => !e.hidden), stage = $('.stage'); stage.style.setProperty('--a', `${q.offsetTop + $('.a', q).offsetTop + ($('.a small', q).offsetHeight ? 2 : -12)}px`); };
 let began = Infinity;
 /** What the AI's light is doing: seconds since it began, and when it starts to read. */
-export const gather = () => ({ orb: $('.orb', tags), all: things, up: things.filter((e) => e.classList.contains('up')), since: (performance.now() - began) / 1000, from: tags.classList.contains('quick') ? .6 : 3.5 });
+export const gather = () => ({ orb: $('.orb', tags), all: things, up: things.filter((e) => e.classList.contains('up')), since: (performance.now() - began) / 1000, from: tags.classList.contains('quick') ? .6 : 4.5 });
 function rise(t) {
   press(kinds, t); const up = things.filter((e) => e.dataset.t === String(t)); let u = 0, d = 0;
   things.forEach((e) => { const on = up.includes(e), [x, y] = on ? [ROW[up.length][u++], 17] : DEEP[d++]; e.classList.toggle('up', on); e.style.setProperty('--x', x); e.style.setProperty('--y', y); if (on) e.style.setProperty('--r', '0deg'); });

@@ -76,5 +76,3 @@ export function seaOn(canvas) {
     gl.uniform4f(at.pose, x * ratio, y * ratio, length * ratio, heading); for (const [k, v] of [['A', a], ['B', b], ['C', c]]) gl.uniform3f(at[k], ...v.map((n) => n / 255)); gl.uniform2f(at.sun, ...sun); gl.drawArrays(gl.TRIANGLES, 0, 3);
   } };
 }
-/** Whether a point of the page lies over the whale's body. */
-export function onWhale(px, py, [x, y, length, heading, turn]) { const c = Math.cos(heading), s = Math.sin(heading), dx = px - x, dy = py - y, k = (c * dx + s * dy) / length + .47 * 1024 / 720 - X0 / 720; if (k < .02 || k > 1) return false; return Math.abs((-s * dx + c * dy) / length - turn * (k - .3) ** 2 * .5) < half(k) + .008; }
