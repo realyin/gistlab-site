@@ -70,3 +70,4 @@ blockquote{margin:24px 0;padding:0;font:22px/1.55 var(--read)}
 .cite .wrap,.keep,.plain{grid-template-columns:1fr;gap:36px}.cite div{padding-bottom:0}.cite img{margin:0 auto;height:auto}.keep img{width:280px;margin:0 auto}.keep{margin-top:72px}.keep div{order:-1}.plain{margin-top:72px}
 .top{gap:16px}
 .article table{min-width:0;font-size:14px}.article th,.article td{padding-right:10px;overflow-wrap:anywhere}.article tbody th{width:21%}}
+.article h1{word-break:keep-all;overflow-wrap:anywhere}
