@@ -1,46 +1,39 @@
 // The home page's four screens. main scrolls sideways; `at` (0 to 3) says where it is, and the water, the whale under it and the threads follow from it.
-import { seaOn } from './sea.js?v=676ad18dbb';
-import { placed, scene as staged, gather } from './scenes.js?v=676ad18dbb';
+import { seaOn } from './sea.js?v=ef201acbb8';
+import { placed, scene as staged, gather } from './scenes.js?v=ef201acbb8';
 const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
-const main = $('main'), slides = $$('.slide'), tabs = $$('.dock nav a'), krill = $('#krill'), ctx = krill.getContext('2d'), root = document.documentElement;
+const main = $('main'), slides = $$('.slide'), tabs = $$('.dock nav a'), krill = $('#krill'), ctx = krill.getContext('2d');
 const still = matchMedia('(prefers-reduced-motion:reduce)'), small = matchMedia('(max-width:760px) and (min-height:481px),(max-aspect-ratio:1/1)');
-const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lerp = (a, b, t) => a + (b - a) * t, ease = (t) => t * t * (3 - 2 * t), box = (e) => e.getBoundingClientRect();
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lerp = (a, b, t) => a + (b - a) * t, ease = (t) => t * t * (3 - 2 * t), view = (e) => e.getBoundingClientRect(), box = (e) => { const o = view(main), r = view(e); return { left: r.left - o.left, top: r.top - o.top, width: r.width, height: r.height, right: r.right - o.left, bottom: r.bottom - o.top }; };
 const mix = (a, b, t) => a.map((x, i) => lerp(x, b[i], t));
 /** A scene that fails leaves the water and the lines running. */
 const scene = (i, on) => { try { staged(i, on); } catch (e) { console.error(e); } };
 let W = 0, H = 0, ratio = 1, at = 0, sea = null, born = 0, last = 0, slow = 0, fine = 1;
 const go = (i) => main.scrollTo({ left: clamp(i, 0, 3) * main.clientWidth, behavior: still.matches ? 'auto' : 'smooth' });
 
-// The water of each screen: its light, middle and deep colour, how strong the light is, how far down the whale swims.
-const WATER = [{ c: [[228, 247, 240], [128, 214, 210], [26, 134, 152]], shine: .8, depth: .14, night: 0 }, { c: [[214, 243, 245], [104, 194, 214], [18, 104, 150]], shine: .75, depth: .2, night: 0 },
-  { c: [[240, 247, 222], [138, 210, 182], [20, 126, 122]], shine: .8, depth: .2, night: 0 }, { c: [[6, 66, 80], [4, 40, 58], [2, 18, 32]], shine: .55, depth: .22, night: 1 }];
-/** Where the whale is on each screen: its middle, its length, its heading (0: to the left, a quarter turn: up), how much it bends. */
-const poses = () => small.matches ? [[W * .5, H * .66, H * .62, 1.25, .5], [W * .55, H * .82, H * .55, 2.6, -.4], [W * .78, H * .6, H * .6, 1.9, .5], [W * .5, H * .7, H * .6, 1.2, -.5]]
-  : [[W * .605, H * .56, Math.min(W * .62, H * 1.02), 1.12, .55], [W * .24, H * .7, Math.min(W * .56, H * .95), 2.72, -.5], [W * .64, H * .84, Math.min(W * .6, H), 2.98, .45], [W * .66, H * .5, Math.min(W * .62, H * 1.05), 2.3, -.55]];
+// The water of each screen: its light, middle and deep colour, how strong the light is, how far down the whale swims. Quiet: the thing in front is what is looked at.
+const WATER = [{ c: [[222, 243, 238], [180, 227, 223], [108, 190, 201]], shine: .1, depth: .5 }, { c: [[220, 242, 239], [172, 222, 223], [100, 183, 199]], shine: .1, depth: .6 },
+  { c: [[222, 243, 237], [178, 227, 221], [104, 188, 194]], shine: .1, depth: .6 }, { c: [[218, 241, 240], [166, 217, 222], [92, 174, 192]], shine: .1, depth: .5 }];
+/** Where the whale is on each screen: its middle, its length, its heading (0: to the left, a quarter turn: up), how much it bends. It shows whole on the first screen only. */
+const poses = () => small.matches ? [[W * .5, H * .95, W * 1.05, .1, .3], [-W, H, H * .55, 2.6, -.4], [W * 2, H, H * .6, 1.9, .5], [W * .5, H * 1.6, H * .5, .4, -.5]]
+  : [[W * .52, H * .9, Math.min(W * .74, H * 1.3), .1, .3], [-W * .4, H * .92, W * .5, .3, -.5], [W * 1.4, H * .95, W * .5, .3, .45], [W * .5, H * .925, W * .4, .12, -.3]];
 
 const line = ([a, b, c, d], alpha) => { ctx.setTransform(ratio, 0, 0, ratio, 0, 0); ctx.globalAlpha = alpha; ctx.strokeStyle = sea ? '#fff' : '#2f8f96'; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(...a); ctx.bezierCurveTo(...b, ...c, ...d); ctx.stroke(); };
 const curve = ([a, b, c, d], u) => { const v = 1 - u, on = (k) => v * v * v * a[k] + 3 * v * v * u * b[k] + 3 * v * u * u * c[k] + u * u * u * d[k]; return [on(0), on(1)]; };
 const dot = ([x, y], alpha, glow, core) => { ctx.setTransform(ratio, 0, 0, ratio, 0, 0); for (const [r, o, f] of [[9, .3, glow], [3.4, 1, core]]) { ctx.globalAlpha = alpha * o; ctx.fillStyle = f; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); } };
-/** The first screen: a thread runs through each row of things (on a phone, each column), and both end at one point of the app; light runs along them. */
+/** The first screen: a thread from each thing to the near side of the app; light runs along them. */
 const things = $$('.src .obj');
 function threads(time) {
-  const shown = clamp(1 - at * 2) * (still.matches ? 1 : ease(clamp((time - born) / 1.6))); if (shown <= 0) return; const p = box($('#collect .phone')), down = small.matches, end = down ? [p.left + p.width / 2, p.top + 14] : [p.left + 14, p.top + p.height * .5];
-  const mid = (el) => { const r = box(el); return [r.left + r.width / 2, r.top + r.height / 2]; };
-  (down ? [[0, 3], [1, 4], [2, 5]] : [[0, 2], [3, 5]]).forEach(([f, l], i) => {
-    const a = mid(things[f]), z = mid(things[l]), way = down ? [z, [z[0], lerp(z[1], end[1], .7)], [end[0], lerp(z[1], end[1], .3)], end] : [z, [lerp(z[0], end[0], .55), z[1]], [lerp(z[0], end[0], .5), end[1]], end];
-    line([a, a, z, z], shown * .9); line(way, shown * .9);
-    const row = Math.hypot(z[0] - a[0], z[1] - a[1]), all = row + Math.hypot(end[0] - z[0], end[1] - z[1]);
-    for (let n = 0; n < 3; n++) { const u = (time * .09 + n / 3 + i * .19) % 1, s = u * all; dot(s < row ? [lerp(a[0], z[0], s / row), lerp(a[1], z[1], s / row)] : curve(way, (s - row) / (all - row)), shown * Math.min(1, (1 - u) * 9), '#fff', '#fff'); }
-  });
+  const shown = clamp(1 - at * 2) * (still.matches ? 1 : ease(clamp((time - born) / 1.6))); if (shown <= 0) return; const p = box($('#collect .phone'));
+  things.forEach((el, i) => { const r = box(el), a = [r.left + r.width / 2, r.top + r.height / 2], left = a[0] < p.left + p.width / 2, end = [left ? p.left : p.right, p.top + p.width * .6], reach = (end[0] - a[0]) * .55, path = [a, [a[0] + reach, a[1]], [end[0] - reach, end[1]], end];
+    line(path, shown * .85); dot(curve(path, (time * .16 + i * .37) % 1), shown * .9, '#fff', '#fff'); });
 }
-/** The third screen: the AI's light first touches every saved thing, then takes in light from the ones that are asked. */
+/** The third screen: the AI's light takes in light from the things that are asked. */
 const bead = (path, u, alpha) => dot(curve(path, u), alpha, '#ffe48f', '#fffbe6');
 function gathers(time) {
-  const shown = clamp(1 - Math.abs(at - 2) * 2); if (shown <= 0) return; const { orb, all, up, since: t, from } = gather(), o = box(orb), X = o.left + o.width / 2, Y = o.top + o.height / 2, held = still.matches;
-  const mid = (el) => { const r = box($('.obj', el)); return [r.left + r.width / 2, r.top + r.height / 2]; };
-  const touch = held ? 0 : ease(clamp((t - .5) / .5)) * (1 - clamp((from - .7 - t) < 0 ? (t - from + .7) / .4 : 0)); if (touch > 0) for (const el of all) { const [x, y] = mid(el); line([[X, Y], [lerp(X, x, .4), Y], [x, lerp(Y, y, .6)], [x, y]], shown * touch * .9); }
+  const shown = clamp(1 - Math.abs(at - 2) * 2); if (shown <= 0) return; const { orb, up, since: t, from } = gather(), o = box(orb), X = o.left + o.width / 2, Y = o.top + o.height / 2, held = still.matches;
   const grown = held ? 1 : ease(clamp((t - from) / 1.1)); if (grown > 0) up.forEach((el, i) => {
-    const r = box($('.obj', el)), x = r.left + r.width / 2, y = r.bottom - 8, sway = held ? 0 : Math.sin(time * .5 + i * 2) * 5, turn = y + Math.min(H * .09, (Y - y) * .5), path = [[x, y], [x, turn + sway], [X, y + H * .012 + sway], [X, Y]]; line(path, shown * grown * .9);
+    const r = box($('.obj', el)), x = r.left + r.width / 2, y = r.bottom, path = [[x, y], [x, lerp(y, Y, .75)], [X, lerp(y, Y, .15)], [X, Y]]; line(path, shown * grown);
     { const u = held ? .5 : (time * .3 + i * .31) % 1; if (u < grown) bead(path, u, shown * grown * Math.min(1, u * 6, (1 - u) * 6)); }
   });
 }
@@ -52,19 +45,18 @@ function frame(ms) {
   slow = ms - last > 26 ? slow + 1 : 0; last = ms; if (slow > 24) { fine = Math.max(.45, fine * .75); slow = 0; }
   const i = Math.min(2, Math.floor(at)), t = ease(at - i), P = poses(), p = mix(P[i], P[i + 1], t), a = WATER[i], b = WATER[i + 1];
   p[0] += Math.sin(time * .13) * W * .018; p[1] += Math.cos(time * .17) * H * .02; p[3] += Math.sin(time * .11) * .06; p[4] += Math.sin(time * .19) * .15;
-  const c = a.c.map((x, n) => mix(x, b.c[n], t)), n = (k) => lerp(a[k], b[k], t); sea?.draw({ w: W, h: H, ratio: fine * Math.min(1, Math.sqrt(1.1e6 / (W * H))), time, a: c[0], b: c[1], c: c[2], whale: p, depth: n('depth'), shine: n('shine'), night: n('night') });
+  const c = a.c.map((x, n) => mix(x, b.c[n], t)), n = (k) => lerp(a[k], b[k], t); sea?.draw({ w: W, h: H, ratio: fine * Math.min(1, Math.sqrt(1.1e6 / (W * H))), time, a: c[0], b: c[1], c: c[2], whale: p, depth: n('depth'), shine: n('shine') });
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, krill.width, krill.height); threads(time); gathers(time); if (!still.matches) requestAnimationFrame(frame);
 }
 function moved() {
-  at = clamp(main.scrollLeft / main.clientWidth, 0, 3); const now = Math.round(at); document.body.classList.toggle('under', at > 2.5);
-  tabs.forEach((a, n) => n === now ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); play(); if (still.matches) frame(0);
+  at = clamp(main.scrollLeft / main.clientWidth, 0, 3); const now = Math.round(at);
+  document.body.classList.toggle('last', now === 3); tabs.forEach((a, n) => n === now ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); play(); if (still.matches) frame(0);
 }
-function sized() { W = innerWidth; H = innerHeight; ratio = clamp(devicePixelRatio || 1, 1, 2); krill.width = W * ratio; krill.height = H * ratio; placed(); moved(); }
+function sized() { W = main.clientWidth; H = main.clientHeight; ratio = clamp(devicePixelRatio || 1, 1, 2); krill.width = W * ratio; krill.height = H * ratio; placed(); moved(); }
 
 main.addEventListener('scroll', moved, { passive: true });
 tabs.forEach((a, i) => a.addEventListener('click', (e) => { e.preventDefault(); go(i); history.replaceState(null, '', a.hash); })); $('.next').addEventListener('click', () => go(Math.round(at) + 1));
 addEventListener('keydown', (e) => { const d = { ArrowRight: 1, PageDown: 1, ArrowDown: 1, ArrowLeft: -1, PageUp: -1, ArrowUp: -1 }[e.key]; if (d && !e.metaKey && !e.altKey && !e.ctrlKey) { e.preventDefault(); go(Math.round(at) + d); } });
-if (!still.matches) addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; root.style.setProperty('--px', (e.clientX / W * 2 - 1).toFixed(2)); root.style.setProperty('--py', (e.clientY / H * 2 - 1).toFixed(2)); }, { passive: true });
 // A mouse wheel only turns one way: one notch, one screen. A trackpad already scrolls sideways by itself.
 let rest = 0; main.addEventListener('wheel', (e) => { if (Math.abs(e.deltaX) >= Math.abs(e.deltaY)) return; e.preventDefault(); const now = Date.now(); if (now < rest || Math.abs(e.deltaY) < 8) { if (now < rest) rest = Math.max(rest, now + 120); return; } rest = now + 700; go(Math.round(at) + Math.sign(e.deltaY)); }, { passive: false });
 
