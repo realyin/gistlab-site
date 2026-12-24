@@ -1,6 +1,6 @@
 // The home page's four screens. main scrolls sideways; `at` (0 to 3) says where it is, and the water, the whale under it and the threads follow from it.
-import { seaOn } from './sea.js?v=ef201acbb8';
-import { placed, scene as staged, gather } from './scenes.js?v=ef201acbb8';
+import { seaOn } from './sea.js?v=ba4bc92d35';
+import { placed, scene as staged, gather } from './scenes.js?v=ba4bc92d35';
 const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
 const main = $('main'), slides = $$('.slide'), tabs = $$('.dock nav a'), krill = $('#krill'), ctx = krill.getContext('2d');
 const still = matchMedia('(prefers-reduced-motion:reduce)'), small = matchMedia('(max-width:760px) and (min-height:481px),(max-aspect-ratio:1/1)');
@@ -12,21 +12,24 @@ let W = 0, H = 0, ratio = 1, at = 0, sea = null, born = 0, last = 0, slow = 0, f
 const go = (i) => main.scrollTo({ left: clamp(i, 0, 3) * main.clientWidth, behavior: still.matches ? 'auto' : 'smooth' });
 
 // The water of each screen: its light, middle and deep colour, how strong the light is, how far down the whale swims. Quiet: the thing in front is what is looked at.
-const WATER = [{ c: [[222, 243, 238], [180, 227, 223], [108, 190, 201]], shine: .1, depth: .5 }, { c: [[220, 242, 239], [172, 222, 223], [100, 183, 199]], shine: .1, depth: .6 },
+const WATER = [{ c: [[222, 243, 238], [180, 227, 223], [108, 190, 201]], shine: .1, depth: .66 }, { c: [[220, 242, 239], [172, 222, 223], [100, 183, 199]], shine: .1, depth: .6 },
   { c: [[222, 243, 237], [178, 227, 221], [104, 188, 194]], shine: .1, depth: .6 }, { c: [[218, 241, 240], [166, 217, 222], [92, 174, 192]], shine: .1, depth: .5 }];
 /** Where the whale is on each screen: its middle, its length, its heading (0: to the left, a quarter turn: up), how much it bends. It shows whole on the first screen only. */
-const poses = () => small.matches ? [[W * .5, H * .95, W * 1.05, .1, .3], [-W, H, H * .55, 2.6, -.4], [W * 2, H, H * .6, 1.9, .5], [W * .5, H * 1.6, H * .5, .4, -.5]]
-  : [[W * .52, H * .9, Math.min(W * .74, H * 1.3), .1, .3], [-W * .4, H * .92, W * .5, .3, -.5], [W * 1.4, H * .95, W * .5, .3, .45], [W * .5, H * .925, W * .4, .12, -.3]];
+const poses = () => small.matches ? [[W * .5, H * 1.8, H * .5, .1, .3], [-W, H, H * .55, 2.6, -.4], [W * 2, H, H * .6, 1.9, .5], [W * .5, H * 1.6, H * .5, .4, -.5]]
+  : [[W * .2, H * .77, Math.min(W * .27, H * .46), 2.85, .3], [-W * .4, H * .92, W * .5, .3, -.5], [W * 1.4, H * .95, W * .5, .3, .45], [W * .5, H * .925, W * .4, .12, -.3]];
 
 const line = ([a, b, c, d], alpha) => { ctx.setTransform(ratio, 0, 0, ratio, 0, 0); ctx.globalAlpha = alpha; ctx.strokeStyle = sea ? '#fff' : '#2f8f96'; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(...a); ctx.bezierCurveTo(...b, ...c, ...d); ctx.stroke(); };
 const curve = ([a, b, c, d], u) => { const v = 1 - u, on = (k) => v * v * v * a[k] + 3 * v * v * u * b[k] + 3 * v * u * u * c[k] + u * u * u * d[k]; return [on(0), on(1)]; };
 const dot = ([x, y], alpha, glow, core) => { ctx.setTransform(ratio, 0, 0, ratio, 0, 0); for (const [r, o, f] of [[9, .3, glow], [3.4, 1, core]]) { ctx.globalAlpha = alpha * o; ctx.fillStyle = f; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); } };
-/** The first screen: a thread from each thing to the near side of the app; light runs along them. */
+/** The first screen: a thread from each thing down into the app; light runs along them. On a phone the upper three pass through the lower three. */
 const things = $$('.src .obj');
 function threads(time) {
-  const shown = clamp(1 - at * 2) * (still.matches ? 1 : ease(clamp((time - born) / 1.6))); if (shown <= 0) return; const p = box($('#collect .phone'));
-  things.forEach((el, i) => { const r = box(el), a = [r.left + r.width / 2, r.top + r.height / 2], left = a[0] < p.left + p.width / 2, end = [left ? p.left : p.right, p.top + p.width * .6], reach = (end[0] - a[0]) * .55, path = [a, [a[0] + reach, a[1]], [end[0] - reach, end[1]], end];
-    line(path, shown * .85); dot(curve(path, (time * .16 + i * .37) % 1), shown * .9, '#fff', '#fff'); });
+  const shown = clamp(1 - at * 2) * (still.matches ? 1 : ease(clamp((time - born) / 1.6))); if (shown <= 0) return;
+  const p = box($('#collect .phone')), X = p.left + p.width / 2, Y = p.top - 6, all = things.map((e) => { const r = box(e); return { x: r.left + r.width / 2, y: r.top + r.height / 2, b: r.bottom - 8 }; });
+  all.forEach(({ x, y, b }, i) => {
+    const low = small.matches && i < 3 && all[i + 3], path = low ? [[x, y], [x, y], [low.x, low.y], [low.x, low.y]] : [[x, b], [x, lerp(b, Y, .8)], [X, lerp(b, Y, .2)], [X, Y]];
+    line(path, shown * .85); dot(curve(path, (time * .16 + i * .37) % 1), shown * .9, '#fff', '#fff');
+  });
 }
 /** The third screen: the AI's light takes in light from the things that are asked. */
 const bead = (path, u, alpha) => dot(curve(path, u), alpha, '#ffe48f', '#fffbe6');
