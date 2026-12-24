@@ -6,17 +6,26 @@ const KINDS = ['M3.5 12a8.5 8.5 0 1 0 17 0a8.5 8.5 0 1 0-17 0M3.5 12h17M12 3.5c5
   'M8 5.500l11 6.500-11 6.500z', 'M6 5.500h12a2.500 2.500 0 0 1 2.500 2.500v8a2.500 2.500 0 0 1-2.500 2.500H6A2.500 2.500 0 0 1 3.500 16V8A2.500 2.500 0 0 1 6 5.500zM4.500 7.500l7.500 5.500 7.500-5.500', 'M14.500 4.500l5 5L11 18H6v-5zM12 7l5 5M4 21.500h16', 'M4 10.500v3M8 7v10M12 4v16M16 8v8M20 10.500v3'];
 const INK = ['#24707c', '#24707c', '#e8654a', '#24707c', '#d9960f', '#24707c'];
 
+/** What the button says: at first, after n, all six eaten, and the same three in few words for a narrow page. */
+const SAY = {
+  zh: ['點水面，餵牠一篇', (n) => `餵了 ${n} 篇，再來一篇`, '六種都吃到了！', '餵牠一篇', (n) => `餵了 ${n} 篇`, '全吃到了！'],
+  'zh-CN': ['点水面，喂它一篇', (n) => `喂了 ${n} 篇，再来一篇`, '六种都吃到了！', '喂它一篇', (n) => `喂了 ${n} 篇`, '全吃到了！'],
+  en: ['Tap the water to feed it', (n) => `${n} eaten. One more?`, 'It has tried all six!', 'Feed it', (n) => `${n} eaten`, 'All six!'],
+  ja: ['水面をタップして、一本あげる', (n) => `${n} 本食べた。もう一本？`, '6 種類、全部食べた！', '一本あげる', (n) => `${n} 本食べた`, '全部食べた！'],
+  ko: ['물을 눌러 글을 먹여 주세요', (n) => `${n}개 먹었어요. 하나 더?`, '여섯 가지를 다 먹었어요!', '먹이 주기', (n) => `${n}개 먹었어요`, '다 먹었어요!'],
+}, words = SAY[document.documentElement.lang] ?? SAY.zh;
+
 /** The game in `host`, the box that holds the sea. step(): where the whale is now, given where it rests: [x, y, length, heading, bend]. */
 export function playIn(host) {
   const top = document.createElement('canvas'), g = top.getContext('2d'), feed = document.createElement('button'), icons = KINDS.map((d) => new Path2D(d));
   top.className = 'sea'; top.setAttribute('aria-hidden', 'true'); host.querySelector('canvas').after(top);
-  feed.type = 'button'; feed.className = 'feed'; feed.textContent = '點水面，餵牠一篇'; host.append(feed); host.classList.add('fed');
+  feed.type = 'button'; feed.className = 'feed'; feed.textContent = words[0]; host.append(feed); host.classList.add('fed');
   let w = 0, h = 0, size = 48, last = 0, now = 0, whale = null, pointer = null, eaten = 0, dropped = 0, grown = 0, joy = 0, shown = '', news = 0; const food = [], bubbles = [], rings = [];
 
   const drop = (x, y) => { if (!w || food.length > 7) return; food.push({ x: clamp(x, size, w - size), y: clamp(y, size, h - size), kind: dropped++ % 6, born: now, gone: 0, lean: (dropped % 3 - 1) * .12 }); rings.push({ x, y, born: now }); };
   const puff = (x, y, n) => { for (let i = 0; i < n; i++) bubbles.push({ x: x + (Math.random() - .5) * size, y: y + (Math.random() - .5) * size * .6, r: 1.500 + Math.random() * 4.500, born: now + i * .03, life: 1 + Math.random() * 1.200, drift: (Math.random() - .5) * 26 }); };
   // On a narrow page the words are fewer: the button stands beside the download badge.
-  const say = () => { const tiny = w < 340; feed.textContent = now < news ? (tiny ? '全吃到了！' : '六種都吃到了！') : eaten ? `餵了 ${eaten} 篇${w < 600 ? '' : '，再來一篇'}` : tiny ? '餵牠一篇' : '點水面，餵牠一篇'; };
+  const say = () => { const tiny = w < 340, few = w < 600; feed.textContent = now < news ? words[tiny ? 5 : 2] : eaten ? words[few ? 4 : 1](eaten) : words[tiny ? 3 : 0]; };
   const point = (e) => { const r = host.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
   host.addEventListener('click', (e) => { if (!e.target.closest('a,button')) drop(...point(e)); });
   feed.addEventListener('click', () => { const a = Math.random() * TAU; drop(w * (.55 + Math.cos(a) * .3), h * (.4 + Math.sin(a) * .25)); });

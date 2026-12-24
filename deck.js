@@ -1,6 +1,6 @@
 // The home page's four screens. main scrolls sideways; `at` (0 to 3) says where it is, and the water, the whale under it and the threads follow from it.
-import { seaOn } from './sea.js?v=29cde4d1f2';
-import { placed, scene as staged, gather } from './scenes.js?v=29cde4d1f2';
+import { seaOn } from './sea.js?v=38a9c12991';
+import { placed, scene as staged, gather } from './scenes.js?v=38a9c12991';
 const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
 const main = $('main'), slides = $$('.slide'), tabs = $$('.dock nav a'), krill = $('#krill'), ctx = krill.getContext('2d');
 const still = matchMedia('(prefers-reduced-motion:reduce)'), small = matchMedia('(max-width:760px) and (min-height:481px),(max-aspect-ratio:1/1)');
@@ -16,7 +16,7 @@ const WATER = [{ c: [[222, 243, 238], [180, 227, 223], [108, 190, 201]], shine: 
   { c: [[222, 243, 237], [178, 227, 221], [104, 188, 194]], shine: .1, depth: .6 }, { c: [[218, 241, 240], [166, 217, 222], [92, 174, 192]], shine: .1, depth: .5 }];
 /** Where the whale is on each screen: its middle, its length, its heading (0: to the left, a quarter turn: up), how much it bends. It shows whole on the first screen only. */
 const poses = () => small.matches ? [[W * .5, H * 1.8, H * .5, .1, .3], [-W, H, H * .55, 2.6, -.4], [W * 2, H, H * .6, 1.9, .5], [W * .5, H * 1.6, H * .5, .4, -.5]]
-  : [[W * .2, H * .77, Math.min(W * .27, H * .46), 2.85, .3], [-W * .4, H * .92, W * .5, .3, -.5], [W * 1.4, H * .95, W * .5, .3, .45], [W * .5, H * .925, W * .4, .12, -.3]];
+  : [[W * .2, H * .77, Math.min(W * .27, H * .46), 2.85, .3], [-W * .4, H * .92, W * .5, .3, -.5], [W * 1.4, H * .95, W * .5, .3, .45], [W * .5, H * ($('#listen') ? 1.3 : .925), W * .4, .12, -.3]];
 
 const line = ([a, b, c, d], alpha) => { ctx.setTransform(ratio, 0, 0, ratio, 0, 0); ctx.globalAlpha = alpha; ctx.strokeStyle = sea ? '#fff' : '#2f8f96'; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(...a); ctx.bezierCurveTo(...b, ...c, ...d); ctx.stroke(); };
 const curve = ([a, b, c, d], u) => { const v = 1 - u, on = (k) => v * v * v * a[k] + 3 * v * v * u * b[k] + 3 * v * u * u * c[k] + u * u * u * d[k]; return [on(0), on(1)]; };

@@ -11,5 +11,5 @@ for (const list of document.querySelectorAll('.ways')) {
 // An address that names one of them opens its details.
 const arrive = () => { const d = document.getElementById(location.hash.slice(1)); if (d?.tagName === 'DETAILS') { d.open = true; d.scrollIntoView(); } };
 addEventListener('hashchange', arrive); arrive();
-// Readers in Hong Kong see their own prices first.
-const hk = document.getElementById('hk'); if (hk && /-HK$/i.test(navigator.language)) hk.checked = true;
+// Readers in the second place see their own prices first.
+const hk = document.getElementById('hk'); if (hk && navigator.language.toUpperCase().endsWith(`-${hk.dataset.region}`)) hk.checked = true;
