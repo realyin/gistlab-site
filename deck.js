@@ -1,6 +1,6 @@
 // The home page's screens, seven, or six in English. main scrolls sideways; `at` (from 0) says where it is, and the water, the whale under it and the threads follow from it.
-import { seaOn } from './sea.js?v=04ca555d8d';
-import { placed, scene as staged, gather } from './scenes.js?v=04ca555d8d';
+import { seaOn } from './sea.js?v=4b28611593';
+import { placed, scene as staged, gather } from './scenes.js?v=4b28611593';
 const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
 const main = $('main'), slides = $$('.slide'), tabs = $$('.dock nav a'), END = slides.length - 1, krill = $('#krill'), ctx = krill.getContext('2d');
 const still = matchMedia('(prefers-reduced-motion:reduce)'), small = matchMedia('(max-width:760px) and (min-height:481px),(max-aspect-ratio:1/1)');
@@ -58,7 +58,7 @@ function moved() {
 function sized() { W = main.clientWidth; H = main.clientHeight; ratio = clamp(devicePixelRatio || 1, 1, 2); krill.width = W * ratio; krill.height = H * ratio; placed(); moved(); }
 
 main.addEventListener('scroll', moved, { passive: true });
-tabs.forEach((a, i) => a.addEventListener('click', (e) => { e.preventDefault(); go(i); history.replaceState(null, '', a.hash); })); $('.next').addEventListener('click', () => go(Math.round(at) + 1));
+tabs.forEach((a, i) => a.addEventListener('click', (e) => { e.preventDefault(); go(i); history.replaceState(null, '', a.hash); })); $('.top .dl').addEventListener('click', (e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); go(END); history.replaceState(null, '', '#get'); }); $('.next').addEventListener('click', () => go(Math.round(at) + 1));
 addEventListener('keydown', (e) => { const d = { ArrowRight: 1, PageDown: 1, ArrowDown: 1, ArrowLeft: -1, PageUp: -1, ArrowUp: -1 }[e.key]; if (d && !e.metaKey && !e.altKey && !e.ctrlKey) { e.preventDefault(); go(Math.round(at) + d); } });
 // A mouse wheel only turns one way: one notch, one screen. A trackpad already scrolls sideways by itself.
 let rest = 0; main.addEventListener('wheel', (e) => { if (Math.abs(e.deltaX) >= Math.abs(e.deltaY)) return; e.preventDefault(); const now = Date.now(); if (now < rest || Math.abs(e.deltaY) < 8) { if (now < rest) rest = Math.max(rest, now + 120); return; } rest = now + 700; go(Math.round(at) + Math.sign(e.deltaY)); }, { passive: false });
