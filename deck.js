@@ -1,6 +1,6 @@
 // The home page's screens, six, or five in English. main scrolls sideways; `at` (from 0) says where it is, and the water, the whale under it and the threads follow from it.
-import { seaOn } from './sea.js?v=73c9ea0547';
-import { placed, scene as staged, gather } from './scenes.js?v=73c9ea0547';
+import { seaOn } from './sea.js?v=89522d19b4';
+import { placed, scene as staged, gather } from './scenes.js?v=89522d19b4';
 const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
 const main = $('main'), slides = $$('.slide'), tabs = $$('.dock nav a'), END = slides.length - 1, krill = $('#krill'), ctx = krill.getContext('2d');
 const still = matchMedia('(prefers-reduced-motion:reduce)'), small = matchMedia('(max-width:760px) and (min-height:481px),(max-aspect-ratio:1/1)');
@@ -24,18 +24,18 @@ const dot = ([x, y], alpha, glow, core) => { ctx.setTransform(ratio, 0, 0, ratio
 /** The first screen: a thread from each thing down into the app; light runs along them. On a phone the upper three pass through the lower three. */
 const things = $$('.src .obj');
 function threads(time) {
-  const shown = clamp(1 - at * 2) * (still.matches ? 1 : ease(clamp((time - born) / 1.6))); if (shown <= 0) return;
+  const shown = clamp(1 - at * 2) * (still.matches ? 1 : ease(clamp((time - born) / .7))); if (shown <= 0) return;
   const p = box($('#collect .phone')), X = p.left + p.width / 2, Y = p.top - 6, all = things.map((e) => { const r = box(e); return { x: r.left + r.width / 2, y: r.top + r.height / 2, b: r.bottom - 8 }; });
   all.forEach(({ x, y, b }, i) => {
     const low = small.matches && i < 3 && all[i + 3], path = low ? [[x, y], [x, y], [low.x, low.y], [low.x, low.y]] : [[x, b], [x, lerp(b, Y, .8)], [X, lerp(b, Y, .2)], [X, Y]];
-    line(path, shown * .85); dot(curve(path, (time * .16 + i * .37) % 1), shown * .9, '#fff', '#fff');
+    line(path, shown * .85); dot(curve(path, (time * .45 + i * .37) % 1), shown * .9, '#fff', '#fff');
   });
 }
 /** The third screen: the AI's light takes in light from the things that are asked. */
 const bead = (path, u, alpha) => dot(curve(path, u), alpha, '#ffe48f', '#fffbe6');
 function gathers(time) {
   const shown = clamp(1 - Math.abs(at - 2) * 2); if (shown <= 0) return; const { orb, up, since: t, from } = gather(), o = box(orb), X = o.left + o.width / 2, Y = o.top + o.height / 2, held = still.matches;
-  const grown = held ? 1 : ease(clamp((t - from) / 1.1)); if (grown > 0) up.forEach((el, i) => {
+  const grown = held ? 1 : ease(clamp((t - from) / .7)); if (grown > 0) up.forEach((el, i) => {
     const r = box($('.obj', el)), x = r.left + r.width / 2, y = r.bottom, path = [[x, y], [x, lerp(y, Y, .75)], [X, lerp(y, Y, .15)], [X, Y]]; line(path, shown * grown);
     { const u = held ? .5 : (time * .3 + i * .31) % 1; if (u < grown) bead(path, u, shown * grown * Math.min(1, u * 6, (1 - u) * 6)); }
   });
