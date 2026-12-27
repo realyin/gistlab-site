@@ -68,15 +68,14 @@
 html[lang^=zh] .say{word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}html[lang=ja] .say{word-break:auto-phrase;text-wrap:balance}html:is([lang=en],[lang=ko]) .say{text-wrap:balance}
 
 /* 4. The Agent: asked once, it goes through its steps by itself, and what it hands over is written line by line. */
-.asks{display:flex;align-items:center;gap:1em;margin-top:clamp(10px,3.600cqh,30px);padding:.5em .5em .5em 1.400em;border-radius:1.700em;background:#fff;box-shadow:var(--card);font:600 clamp(15px,2.500cqh,18px)/1.500 var(--ui);text-align:left;transition:opacity .4s}.asks i{flex:none;display:grid;place-items:center;width:2.100em;height:2.100em;border-radius:50%;background:#12303b}.asks svg{width:1.200em;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.asks em{font-style:normal}
 
 
 /* First the six unread articles, then the question, then each one is ticked as it is read, and the paper comes last. */
-#agent>div{width:min(1040px,100%);margin-top:clamp(12px,3.600cqh,34px);font-size:clamp(11px,min(2.350cqh,1.560cqw),16.500px)}#agent .asks{margin-top:0}@media (min-height:760px){#agent>div{gap:max(1.500em,2.900cqh)}}
-@media (prefers-reduced-motion:no-preference){.asks em{animation:shown .01s calc(.4s + var(--n)*.5s) both}#agent .asks{animation:shown .3s .3s both}
-#agent li{animation:slid .45s calc(var(--i,0)*.04s) cubic-bezier(.2,.8,.2,1) both}#agent li::after{animation:tick .25s calc(1s + var(--i,0)*.12s) cubic-bezier(.2,.9,.25,1.500) both}#agent .asks~ol li{animation:shown .3s calc(1.200s + var(--s)*.25s) both}
-#agent div div{animation:shown .35s calc(2.050s + var(--i)*.2s) both}#agent>div>div{animation:slid .5s 1.850s cubic-bezier(.2,.8,.2,1) both}}
-@keyframes shown{from{opacity:0}}@keyframes slid{from{opacity:0;transform:translateY(1.400em)}}@keyframes tick{from{opacity:0;scale:.2}}
+#agent>div{width:min(1040px,100%);margin-top:clamp(12px,3.600cqh,34px);font-size:clamp(11px,min(2.250cqh,1.560cqw),17.500px)}
+@media (prefers-reduced-motion:no-preference){#agent>div>div{animation:slid .5s .25s cubic-bezier(.2,.8,.2,1) both}#agent>div>div>svg{animation:pour .5s .7s both}#agent p:has(>span){animation:shown .3s .5s both}
+#agent li{animation:slid .45s calc(var(--i,0)*.04s) cubic-bezier(.2,.8,.2,1) both}#agent li::after{animation:tick .25s calc(1s + var(--i,0)*.12s) cubic-bezier(.2,.9,.25,1.500) both}#agent p~ol li{animation:shown .3s calc(1.200s + var(--s)*.25s) both}
+#agent div div div div{animation:shown .35s calc(2.050s + var(--i)*.2s) both}#agent div div>div{animation:slid .5s 1.850s cubic-bezier(.2,.8,.2,1) both}}
+@keyframes pour{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}@keyframes shown{from{opacity:0}}@keyframes slid{from{opacity:0;transform:translateY(1.400em)}}@keyframes tick{from{opacity:0;scale:.2}}
 .wait#agent *,.wait#agent li::after{animation:none!important}.wait#agent>div{opacity:0}
 
 /* 5. One long sentence and what each part of it means, in the same five colours, on one sheet. */
@@ -99,7 +98,7 @@ html[lang^=zh] .say{word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance
 @media (max-width:760px) and (min-height:481px),(max-aspect-ratio:1/1){
 .deck{--pm:12px;--pr:28px;--hd:56px;--dk:68px}.slide{padding:clamp(18px,4cqh,44px) 16px 0}.slide h1,.slide h2{font-size:min(5.400cqh,9.600cqw,60px);line-height:1.26}.slide br{display:inline}.say{font-size:clamp(14px,2.200cqh,20px)}
 .hall{margin-top:clamp(18px,5cqh,50px)}.hall{--s:min(20cqw,11cqh);--row:3.600cqh;--gap:calc(var(--s) + var(--row) + 9cqh);max-width:560px}.hall .phone{--w:min(52cqw,31cqh)}.src:nth-child(n+4){--y:calc(var(--s) + var(--row))}.src:nth-child(3n+1){--x:16%}.src:nth-child(3n+2){--x:50%}.src:nth-child(3n){--x:84%}
-.case{display:flex;flex-direction:column;max-width:680px;padding-bottom:14px}.page{position:relative;flex:1 1 0;width:100%;min-height:0;border-radius:20px;font-size:clamp(14px,2.150cqh,21px)}.asks{width:100%;justify-content:space-between}.talk{position:relative;top:auto;width:95%;margin:-1.600em 0 0 5%;translate:none;font-size:clamp(14px,2.050cqh,21px)}.a{margin-top:.7em;padding:.8em 1.100em .9em}
+.case{display:flex;flex-direction:column;max-width:680px;padding-bottom:14px}.page{position:relative;flex:1 1 0;width:100%;min-height:0;border-radius:20px;font-size:clamp(14px,2.150cqh,21px)}.talk{position:relative;top:auto;width:95%;margin:-1.600em 0 0 5%;translate:none;font-size:clamp(14px,2.050cqh,21px)}.a{margin-top:.7em;padding:.8em 1.100em .9em}
 .slide .kinds button{padding:.5em .7em .56em;font-size:min(3.500cqw,17px)}
 .stage{--ws:.74;max-width:680px;margin-bottom:40px;font-size:min(2.150cqw,1.550cqh)}.quiz{top:36%;padding:2em 1.200em 1em;font-size:clamp(13.500px,3.300cqh,20px);line-height:1.620}.quote cite{display:none}.tide span{translate:-50% -.35em}.tide i{max-width:39cqw;padding:.32em .7em .4em;border-radius:1em;font-size:max(1.500em,17px);line-height:1.150;white-space:normal;text-wrap:balance}.orb{width:38px;height:38px}
 .sense{grid-template-columns:1fr;max-width:680px;margin-top:4cqh;border-radius:22px}.whole,.means{padding:2.600cqh 20px}.whole{gap:1.600cqh}.means{border-left:0;border-top:1px solid rgba(3,50,62,.08)}.long{font-size:clamp(15px,min(2.500cqh,4.600cqw),28px);line-height:1.620}.word{font-size:clamp(13px,1.900cqh,18px)}.parts li{font-size:clamp(14px,min(2.100cqh,4.100cqw),21px);line-height:1.450}.parts li+li{margin-top:1.300cqh}.tabs,.parts small{display:none}
@@ -144,16 +143,17 @@ html:is([lang=en],[lang=ja]) .slide :is(h1,h2){font-size:min(5cqh,8.600cqw,54px)
 @container deck (max-width:736px) and (max-height:520px){#listen .film{flex-basis:40px}#listen :is(.gloss,.show small){display:none}#listen .disc{width:28px;height:28px}}
 @container deck (max-width:736px) and (max-height:476px){#listen :is(.gloss,.film,.show){display:none}#listen .line p{font-size:13px;line-height:1.400}#listen .line button{min-height:18px}}
 /* The Agent on a narrow or a low window: the same three things, closer together. */
-@container (max-width:760px){#agent>div{gap:clamp(8px,1.900cqh,22px);max-width:620px;margin-top:2.200cqh;font-size:clamp(11px,min(1.880cqh,3.500cqw),17px)}#agent .asks{font-size:1.120em;width:100%}}
-@media (max-height:700px) and (min-height:561px){#agent :is(.say,.asks~ol){display:none}}
-@container deck (max-width:736px) and (min-height:357px) and (max-height:576px){#agent :is(.say,.asks~ol){display:none}}
-@container deck (max-width:736px) and (max-height:646px){#agent li>svg{height:2.600em}}
-@container deck (max-width:736px) and (min-height:357px) and (max-height:476px){#agent li>svg{height:1.900em}#agent>div{gap:7px}}
-@media (max-height:560px) and (min-aspect-ratio:1/1){html[lang] #agent>div{gap:.8em;max-width:none;font-size:clamp(9.500px,min(3.900cqh,1.650cqw),13px)}#agent :is(.asks,.asks~ol){display:none}#agent>div>ol{grid-template-columns:repeat(6,1fr)}#agent li>svg{height:2.300em}#agent p>svg{width:1.900em;height:1.900em;padding:.35em}#agent>div>div{padding-block:.1em}#agent div div{padding-block:.4em}}
-html[lang^=zh] .asks span{word-break:keep-all;overflow-wrap:anywhere}html[lang=ja] .asks span{word-break:auto-phrase}
+@container (max-width:760px){#agent>div{max-width:620px;margin-top:2.200cqh;font-size:clamp(11px,min(1.790cqh,3.500cqw),17px)}}
+@media (max-height:700px) and (min-height:561px){#agent :is(.say,p~ol){display:none}#agent div div>div{margin-top:.6em}}
+@container deck (max-width:736px) and (min-height:357px) and (max-height:576px){#agent :is(.say,p~ol){display:none}#agent div div>div{margin-top:.6em}}
+@container deck (max-width:736px) and (max-height:700px){html:is([lang=ja],[lang=ko],[lang=en]) #agent li>svg{height:2.700em}}@container deck (max-width:736px) and (max-height:646px){#agent li>svg{height:2.600em}}
+@container deck (max-width:736px) and (min-height:357px) and (max-height:476px){#agent li>svg{height:1.500em}#agent>div{gap:2.150em}#agent>div>div>svg{height:1.550em}#agent div div div{padding-block:.1em}#agent div div div div{padding-block:.45em}}
+@media (max-height:560px) and (min-aspect-ratio:1/1){html[lang] #agent>div{gap:.8em;max-width:none;font-size:clamp(9.500px,min(3.900cqh,1.650cqw),13px)}#agent :is(div>p:has(>span),p~ol){display:none}#agent>div>ol{grid-template-columns:repeat(6,1fr)}#agent li>svg{height:2.300em}#agent p>svg{width:1.900em;height:1.900em;padding:.35em}#agent>div>div{padding:.6em}#agent>div>div>svg{display:none}#agent div div div{padding-block:.1em}#agent div div div div{padding-block:.4em}}
+
 /* As much water above the card as below it. */
 main #agent>div,main .slide .sense.listen{margin-block:auto}@media (max-width:760px) and (min-height:481px),(max-aspect-ratio:1/1){main #english .sense{margin-block:auto}}
 @media (max-width:760px) and (min-height:481px){main .slide .sense.listen{margin-block:14px}}@container deck (max-width:736px) and (min-height:357px) and (max-height:576px){main .slide .sense.listen{margin-block:10px}}
-@media (min-width:761px) and (max-height:640px) and (min-height:561px){.sense:not(.listen){margin-top:10px}.sense:not(.listen)>div{padding-block:16px}.sense .long{font-size:16px;line-height:1.600}.parts small{display:none}main .slide .film{height:52px}#agent>div{gap:.7em}#agent li>svg{height:2.200em}:is(#agent,#listen) .say{display:none}}
+@media (min-width:761px) and (max-height:640px) and (min-height:561px){.sense:not(.listen){margin-top:10px}.sense:not(.listen)>div{padding-block:16px}.sense .long{font-size:16px;line-height:1.600}.parts small{display:none}main .slide .film{height:52px}#agent li>svg{height:1.900em}#agent>div{margin-top:6px;gap:2.500em}#agent>div>div>svg{height:1.900em}:is(#agent,#listen) .say{display:none}}
 @media (min-width:761px) and (max-width:860px) and (max-height:700px){.parts small{display:none}}
 @media (max-width:760px) and (min-height:481px){html[lang=en] #listen h2{font-size:min(5cqh,7.900cqw,54px)}}
+@media (min-width:761px) and (max-width:900px) and (max-height:700px) and (min-height:561px){#agent>div>ol{grid-template-columns:repeat(6,1fr)}#agent>div>div>svg g{display:inline}#agent>div>div>svg g+g{display:none}}
