@@ -1,4 +1,4 @@
-// The English home page's fourth screen: a transcript lit as the app lights it (Spoken.swift): the paragraph dims, the sentence being
+// The home page's video and podcast: a transcript lit as the app lights it (Spoken.swift): the paragraph dims, the sentence being
 // said is at full strength, the word being said is green; with captions timed by the phrase, as YouTube's are, the whole phrase.
 // There is no sound; a paragraph's time starts from there, the button holds it, and the two names above change the example.
 const box = document.querySelector('.listen'), still = matchMedia('(prefers-reduced-motion:reduce)'), picks = [...document.querySelectorAll('.pick button')], hold = box.querySelector('.hold');

@@ -37,12 +37,11 @@ function rise(t) {
 }
 kinds.forEach((b, i) => b.addEventListener('click', () => { if (b.getAttribute('aria-pressed') === 'true') return; tags.classList.add('quick'); began = performance.now(); rise(i); }));
 quizzes.forEach((q) => $$('.n', q).forEach((b) => b.addEventListener('click', () => pull(q, b.dataset.n))));
-/** The Agent's screen: the question is written letter by letter, and the found article starts where its slip lay in the row. */
-function hunt() {
-  const q = $('.asks span'), text = q.textContent, card = $('.hunt > div'), at = (e) => { let x = e.offsetWidth / 2, y = e.offsetHeight / 2; for (; e; e = e.offsetParent) { x += e.offsetLeft; y += e.offsetTop; } return [x, y]; }, [a, b] = at(card), [c, d] = at($('.slips .gap'));
-  card.style.setProperty('--dx', `${c - a}px`); card.style.setProperty('--dy', `${d - b}px`);
+/** The Agent's screen: the question is written letter by letter. */
+function asked() {
+  const q = $('.asks span'), text = q.textContent;
   if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
   q.replaceChildren(...[...text].map((t, n, all) => { const e = document.createElement('em'); e.textContent = t; e.style.setProperty('--n', n / all.length); return e; })); setTimeout(() => { q.textContent = text; }, 2500);
 }
 /** Screen `i` was reached (`on`) or left. */
-export function scene(i, on) { if (i === 3 && on) hunt(); if (i === 1 && on) placed(); if (i === 2) { tags.classList.remove('quick'); began = on ? performance.now() : Infinity; rise(0); } }
+export function scene(i, on) { if (i === 3 && on) asked(); if (i === 1 && on) placed(); if (i === 2) { tags.classList.remove('quick'); began = on ? performance.now() : Infinity; rise(0); } }

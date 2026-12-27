@@ -1,6 +1,6 @@
-// The home page's five screens. main scrolls sideways; `at` (0 to 4) says where it is, and the water, the whale under it and the threads follow from it.
-import { seaOn } from './sea.js?v=b7f69d36ec';
-import { placed, scene as staged, gather } from './scenes.js?v=b7f69d36ec';
+// The home page's screens, six, or five in English. main scrolls sideways; `at` (from 0) says where it is, and the water, the whale under it and the threads follow from it.
+import { seaOn } from './sea.js?v=73c9ea0547';
+import { placed, scene as staged, gather } from './scenes.js?v=73c9ea0547';
 const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
 const main = $('main'), slides = $$('.slide'), tabs = $$('.dock nav a'), END = slides.length - 1, krill = $('#krill'), ctx = krill.getContext('2d');
 const still = matchMedia('(prefers-reduced-motion:reduce)'), small = matchMedia('(max-width:760px) and (min-height:481px),(max-aspect-ratio:1/1)');
@@ -13,10 +13,10 @@ const go = (i) => main.scrollTo({ left: clamp(i, 0, END) * main.clientWidth, beh
 
 // The water of each screen: its light, middle and deep colour, how strong the light is, how far down the whale swims. Quiet: the thing in front is what is looked at.
 const WATER = [{ c: [[228, 242, 243], [180, 221, 228], [98, 177, 195]], shine: .1, depth: .66 }, { c: [[226, 241, 243], [173, 216, 226], [91, 171, 192]], shine: .1, depth: .6 },
-  { c: [[228, 242, 242], [178, 220, 226], [95, 175, 190]], shine: .1, depth: .6 }, { c: [[224, 239, 243], [168, 211, 224], [84, 163, 187]], shine: .1, depth: .55 }, { c: [[224, 240, 243], [166, 212, 223], [84, 165, 187]], shine: .1, depth: .5 }];
+  { c: [[228, 242, 242], [178, 220, 226], [95, 175, 190]], shine: .1, depth: .6 }, { c: [[224, 239, 243], [168, 211, 224], [84, 163, 187]], shine: .1, depth: .55 }, { c: [[224, 240, 243], [166, 212, 223], [84, 165, 187]], shine: .1, depth: .5 }, { c: [[224, 240, 243], [166, 212, 223], [84, 165, 187]], shine: .1, depth: .5 }];
 /** Where the whale is on each screen: its middle, its length, its heading (0: to the left, a quarter turn: up), how much it bends. It shows whole on the first screen only. */
-const poses = () => small.matches ? [[W * .5, H * 1.8, H * .5, .1, .3], [-W, H, H * .55, 2.6, -.4], [W * 2, H, H * .6, 1.9, .5], [-W, H, H * .55, 2.6, -.4], [W * .5, H * 1.6, H * .5, .4, -.5]]
-  : [[W * .2, H * .77, Math.min(W * .27, H * .46), 2.85, .3], [-W * .4, H * .92, W * .5, .3, -.5], [W * 1.4, H * .95, W * .5, .3, .45], [-W * .4, H * .92, W * .5, .3, -.5], [W * .5, H * ($('#listen') ? 1.3 : .925), W * .4, .12, -.3]];
+const poses = () => small.matches ? [[W * .5, H * 1.8, H * .5, .1, .3], [-W, H, H * .55, 2.6, -.4], [W * 2, H, H * .6, 1.9, .5], [-W, H, H * .55, 2.6, -.4], [W * .5, H * 1.6, H * .5, .4, -.5], [W * .5, H * 1.6, H * .5, .4, -.5]]
+  : [[W * .2, H * .77, Math.min(W * .27, H * .46), 2.85, .3], [-W * .4, H * .92, W * .5, .3, -.5], [W * 1.4, H * .95, W * .5, .3, .45], [-W * .4, H * .92, W * .5, .3, -.5], [W * .5, H * 1.3, W * .4, .12, -.3], [W * .5, H * .925, W * .4, .12, -.3]];
 
 const line = ([a, b, c, d], alpha) => { ctx.setTransform(ratio, 0, 0, ratio, 0, 0); ctx.globalAlpha = alpha; ctx.strokeStyle = sea ? '#fff' : '#0b7391'; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(...a); ctx.bezierCurveTo(...b, ...c, ...d); ctx.stroke(); };
 const curve = ([a, b, c, d], u) => { const v = 1 - u, on = (k) => v * v * v * a[k] + 3 * v * v * u * b[k] + 3 * v * u * u * c[k] + u * u * u * d[k]; return [on(0), on(1)]; };
