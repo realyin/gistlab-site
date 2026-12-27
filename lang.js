@@ -1,7 +1,7 @@
 // On every page: the language switch, and the way to the App Store on a Mac. When the page is not in the visitor's language and there is one that is, the globe says so in that language.
 const box = document.querySelector('.tongue'), all = [...box?.querySelectorAll('a') ?? []];
 /** 'zh-HK' reads Traditional, 'zh-SG' Simplified; of the others only the first part counts. */
-const tag = (l) => /^zh/i.test(l) ? /hant|tw|hk|mo/i.test(l) ? 'zh-Hant-TW' : 'zh-CN' : l.slice(0, 2).toLowerCase();
+const tag = (l) => /^zh/i.test(l) ? /hant|tw|hk|mo/i.test(l) && !/hans/i.test(l) ? 'zh-Hant-TW' : 'zh-CN' : l.slice(0, 2).toLowerCase();
 if (box) {
   const here = document.documentElement.lang, mine = (navigator.languages ?? [navigator.language]).map(tag), best = mine.find((l) => all.some((a) => a.lang === l));
   if (best && best !== here && !mine.slice(0, 1).includes(here)) { const a = all.find((x) => x.lang === best), link = a.cloneNode(true); link.className = 'mine'; box.before(link); }
