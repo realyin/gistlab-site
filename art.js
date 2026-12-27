@@ -1,7 +1,7 @@
 // The same sea on the other pages: <canvas class="sea" data-water="day|night" data-whale="x,y,length,heading,bend">, places as shares of the
 // canvas (length as a share of its width); data-small has the whale for a narrow page. data-calm softens the light on the water where a list lies on it.
-import { seaOn } from './sea.js?v=9b49b3b7bb';
-import { playIn } from './play.js?v=9b49b3b7bb';
+import { seaOn } from './sea.js?v=97d15f395f';
+import { playIn } from './play.js?v=97d15f395f';
 const WATER = { day: [[240, 247, 247], [160, 214, 224], [64, 154, 178]], glass: [[158, 212, 221], [98, 178, 196], [44, 134, 160]], night: [[6, 66, 80], [4, 40, 58], [2, 18, 32]] };
 const still = matchMedia('(prefers-reduced-motion:reduce)');
 // The bar lies on the water without an edge, and gets its own ground once the page has moved under it.
