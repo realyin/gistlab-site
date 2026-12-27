@@ -1,5 +1,5 @@
 # gistlab-site
 
-www.gistlab.top：阅见的支持页和隐私说明（App Store 用）。
+www.readwhale.app：ReadWhale 的官网、支持页和隐私说明（App Store 用）。旧网址 www.gistlab.top 的跳转页在 realyin/gistlab-moved。
 
-由 yuejian-reader 仓库 `server/` 下的 `npm run build:pages -- <目录> <邮箱>` 生成，不要手改。
+由 yuejian-reader 仓库的 `server/scripts/site-release.py prepare <本仓库的副本>` 生成，不要手改。

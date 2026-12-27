@@ -1,24 +1,24 @@
-// The home page's four screens. main scrolls sideways; `at` (0 to 3) says where it is, and the water, the whale under it and the threads follow from it.
-import { seaOn } from './sea.js?v=7926d0788b';
-import { placed, scene as staged, gather } from './scenes.js?v=7926d0788b';
+// The home page's five screens. main scrolls sideways; `at` (0 to 4) says where it is, and the water, the whale under it and the threads follow from it.
+import { seaOn } from './sea.js?v=b7f69d36ec';
+import { placed, scene as staged, gather } from './scenes.js?v=b7f69d36ec';
 const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
-const main = $('main'), slides = $$('.slide'), tabs = $$('.dock nav a'), krill = $('#krill'), ctx = krill.getContext('2d');
+const main = $('main'), slides = $$('.slide'), tabs = $$('.dock nav a'), END = slides.length - 1, krill = $('#krill'), ctx = krill.getContext('2d');
 const still = matchMedia('(prefers-reduced-motion:reduce)'), small = matchMedia('(max-width:760px) and (min-height:481px),(max-aspect-ratio:1/1)');
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lerp = (a, b, t) => a + (b - a) * t, ease = (t) => t * t * (3 - 2 * t), view = (e) => e.getBoundingClientRect(), box = (e) => { const o = view(main), r = view(e); return { left: r.left - o.left, top: r.top - o.top, width: r.width, height: r.height, right: r.right - o.left, bottom: r.bottom - o.top }; };
 const mix = (a, b, t) => a.map((x, i) => lerp(x, b[i], t));
 /** A scene that fails leaves the water and the lines running. */
 const scene = (i, on) => { try { staged(i, on); } catch (e) { console.error(e); } };
 let W = 0, H = 0, ratio = 1, at = 0, sea = null, born = 0, last = 0, slow = 0, fine = 1;
-const go = (i) => main.scrollTo({ left: clamp(i, 0, 3) * main.clientWidth, behavior: still.matches ? 'auto' : 'smooth' });
+const go = (i) => main.scrollTo({ left: clamp(i, 0, END) * main.clientWidth, behavior: still.matches ? 'auto' : 'smooth' });
 
 // The water of each screen: its light, middle and deep colour, how strong the light is, how far down the whale swims. Quiet: the thing in front is what is looked at.
-const WATER = [{ c: [[222, 243, 238], [180, 227, 223], [108, 190, 201]], shine: .1, depth: .66 }, { c: [[220, 242, 239], [172, 222, 223], [100, 183, 199]], shine: .1, depth: .6 },
-  { c: [[222, 243, 237], [178, 227, 221], [104, 188, 194]], shine: .1, depth: .6 }, { c: [[218, 241, 240], [166, 217, 222], [92, 174, 192]], shine: .1, depth: .5 }];
+const WATER = [{ c: [[228, 242, 243], [180, 221, 228], [98, 177, 195]], shine: .1, depth: .66 }, { c: [[226, 241, 243], [173, 216, 226], [91, 171, 192]], shine: .1, depth: .6 },
+  { c: [[228, 242, 242], [178, 220, 226], [95, 175, 190]], shine: .1, depth: .6 }, { c: [[224, 239, 243], [168, 211, 224], [84, 163, 187]], shine: .1, depth: .55 }, { c: [[224, 240, 243], [166, 212, 223], [84, 165, 187]], shine: .1, depth: .5 }];
 /** Where the whale is on each screen: its middle, its length, its heading (0: to the left, a quarter turn: up), how much it bends. It shows whole on the first screen only. */
-const poses = () => small.matches ? [[W * .5, H * 1.8, H * .5, .1, .3], [-W, H, H * .55, 2.6, -.4], [W * 2, H, H * .6, 1.9, .5], [W * .5, H * 1.6, H * .5, .4, -.5]]
-  : [[W * .2, H * .77, Math.min(W * .27, H * .46), 2.85, .3], [-W * .4, H * .92, W * .5, .3, -.5], [W * 1.4, H * .95, W * .5, .3, .45], [W * .5, H * ($('#listen') ? 1.3 : .925), W * .4, .12, -.3]];
+const poses = () => small.matches ? [[W * .5, H * 1.8, H * .5, .1, .3], [-W, H, H * .55, 2.6, -.4], [W * 2, H, H * .6, 1.9, .5], [-W, H, H * .55, 2.6, -.4], [W * .5, H * 1.6, H * .5, .4, -.5]]
+  : [[W * .2, H * .77, Math.min(W * .27, H * .46), 2.85, .3], [-W * .4, H * .92, W * .5, .3, -.5], [W * 1.4, H * .95, W * .5, .3, .45], [-W * .4, H * .92, W * .5, .3, -.5], [W * .5, H * ($('#listen') ? 1.3 : .925), W * .4, .12, -.3]];
 
-const line = ([a, b, c, d], alpha) => { ctx.setTransform(ratio, 0, 0, ratio, 0, 0); ctx.globalAlpha = alpha; ctx.strokeStyle = sea ? '#fff' : '#2f8f96'; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(...a); ctx.bezierCurveTo(...b, ...c, ...d); ctx.stroke(); };
+const line = ([a, b, c, d], alpha) => { ctx.setTransform(ratio, 0, 0, ratio, 0, 0); ctx.globalAlpha = alpha; ctx.strokeStyle = sea ? '#fff' : '#0b7391'; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(...a); ctx.bezierCurveTo(...b, ...c, ...d); ctx.stroke(); };
 const curve = ([a, b, c, d], u) => { const v = 1 - u, on = (k) => v * v * v * a[k] + 3 * v * v * u * b[k] + 3 * v * u * u * c[k] + u * u * u * d[k]; return [on(0), on(1)]; };
 const dot = ([x, y], alpha, glow, core) => { ctx.setTransform(ratio, 0, 0, ratio, 0, 0); for (const [r, o, f] of [[9, .3, glow], [3.4, 1, core]]) { ctx.globalAlpha = alpha * o; ctx.fillStyle = f; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); } };
 /** The first screen: a thread from each thing down into the app; light runs along them. On a phone the upper three pass through the lower three. */
@@ -41,19 +41,19 @@ function gathers(time) {
   });
 }
 /** Each screen after the first plays a short scene once it is reached, then stays; `since` says when it began. */
-const since = [0, 0, 0, 0], play = () => slides.forEach((s, i) => { if (!i || still.matches) { s.classList.remove('wait'); if (i && !since[i]) scene(i, since[i] = 1); return; } const off = Math.abs(at - i); if (off > .95) { if (!s.classList.contains('wait')) scene(i, false); s.classList.add('wait'); } else if (off < .4 && (s.classList.contains('wait') || !since[i])) { s.classList.add('wait'); scene(i, true); since[i] = 1; const start = () => { if (Math.abs(at - i) < .95) s.classList.remove('wait'); }; requestAnimationFrame(() => requestAnimationFrame(start)); setTimeout(start, 500); } });
+const since = slides.map(() => 0), play = () => slides.forEach((s, i) => { if (!i || still.matches) { s.classList.remove('wait'); if (i && !since[i]) scene(i, since[i] = 1); return; } const off = Math.abs(at - i); if (off > .95) { if (!s.classList.contains('wait')) scene(i, false); s.classList.add('wait'); } else if (off < .4 && (s.classList.contains('wait') || !since[i])) { s.classList.add('wait'); scene(i, true); since[i] = 1; const start = () => { if (Math.abs(at - i) < .95) s.classList.remove('wait'); }; requestAnimationFrame(() => requestAnimationFrame(start)); setTimeout(start, 500); } });
 function frame(ms) {
   if (!born) document.body.classList.toggle('sea', !!sea); const time = still.matches ? 6 : ms / 1000; if (!born) born = time;
   // A device that cannot keep up gets coarser water, not a stuttering page.
   slow = ms - last > 26 ? slow + 1 : 0; last = ms; if (slow > 24) { fine = Math.max(.45, fine * .75); slow = 0; }
-  const i = Math.min(2, Math.floor(at)), t = ease(at - i), P = poses(), p = mix(P[i], P[i + 1], t), a = WATER[i], b = WATER[i + 1];
+  const i = Math.min(END - 1, Math.floor(at)), t = ease(at - i), P = poses(), p = mix(P[i], P[i + 1], t), a = WATER[i], b = WATER[i + 1];
   p[0] += Math.sin(time * .13) * W * .018; p[1] += Math.cos(time * .17) * H * .02; p[3] += Math.sin(time * .11) * .06; p[4] += Math.sin(time * .19) * .15;
   const c = a.c.map((x, n) => mix(x, b.c[n], t)), n = (k) => lerp(a[k], b[k], t); sea?.draw({ w: W, h: H, ratio: fine * Math.min(1, Math.sqrt(1.1e6 / (W * H))), time, a: c[0], b: c[1], c: c[2], whale: p, depth: n('depth'), shine: n('shine') });
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, krill.width, krill.height); threads(time); gathers(time); if (!still.matches) requestAnimationFrame(frame);
 }
 function moved() {
-  at = clamp(main.scrollLeft / main.clientWidth, 0, 3); const now = Math.round(at);
-  document.body.classList.toggle('last', now === 3); tabs.forEach((a, n) => n === now ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); play(); if (still.matches) frame(0);
+  at = clamp(main.scrollLeft / main.clientWidth, 0, END); const now = Math.round(at);
+  document.body.classList.toggle('last', now === END); tabs.forEach((a, n) => n === now ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); play(); if (still.matches) frame(0);
 }
 function sized() { W = main.clientWidth; H = main.clientHeight; ratio = clamp(devicePixelRatio || 1, 1, 2); krill.width = W * ratio; krill.height = H * ratio; placed(); moved(); }
 

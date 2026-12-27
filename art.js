@@ -1,8 +1,8 @@
 // The same sea on the other pages: <canvas class="sea" data-water="day|night" data-whale="x,y,length,heading,bend">, places as shares of the
 // canvas (length as a share of its width); data-small has the whale for a narrow page. data-calm softens the light on the water where a list lies on it.
-import { seaOn } from './sea.js?v=7926d0788b';
-import { playIn } from './play.js?v=7926d0788b';
-const WATER = { day: [[240, 250, 246], [158, 225, 220], [70, 166, 180]], glass: [[150, 221, 214], [98, 192, 197], [52, 148, 166]], night: [[6, 66, 80], [4, 40, 58], [2, 18, 32]] };
+import { seaOn } from './sea.js?v=b7f69d36ec';
+import { playIn } from './play.js?v=b7f69d36ec';
+const WATER = { day: [[240, 247, 247], [160, 214, 224], [64, 154, 178]], glass: [[158, 212, 221], [98, 178, 196], [44, 134, 160]], night: [[6, 66, 80], [4, 40, 58], [2, 18, 32]] };
 const still = matchMedia('(prefers-reduced-motion:reduce)');
 // The bar lies on the water without an edge, and gets its own ground once the page has moved under it.
 const bar = document.querySelector('.top'), over = () => bar.classList.toggle('over', scrollY > 12); addEventListener('scroll', over, { passive: true }); over();

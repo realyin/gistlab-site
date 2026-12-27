@@ -4,7 +4,7 @@ const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), wrap = (a) => Ma
 // The six things of the home page, in the same lines: web page, book, video, newsletter, highlight, podcast.
 const KINDS = ['M3.5 12a8.5 8.5 0 1 0 17 0a8.5 8.5 0 1 0-17 0M3.5 12h17M12 3.5c5 5 5 12 0 17M12 3.500c-5 5-5 12 0 17', 'M12 6.5C9.5 5 6.5 4.8 3.5 5.3v12.500c3-.5 6-.3 8.500 1.200 2.500-1.500 5.500-1.700 8.500-1.200V5.300c-3-.5-6-.3-8.500 1.200zM12 6.500V19',
   'M8 5.500l11 6.500-11 6.500z', 'M6 5.500h12a2.500 2.500 0 0 1 2.500 2.500v8a2.500 2.500 0 0 1-2.500 2.500H6A2.500 2.500 0 0 1 3.500 16V8A2.500 2.500 0 0 1 6 5.500zM4.500 7.500l7.500 5.500 7.500-5.500', 'M14.500 4.500l5 5L11 18H6v-5zM12 7l5 5M4 21.500h16', 'M4 10.500v3M8 7v10M12 4v16M16 8v8M20 10.500v3'];
-const INK = ['#24707c', '#24707c', '#e8654a', '#24707c', '#d9960f', '#24707c'];
+const INK = ['#0b7391', '#0b7391', '#e8654a', '#0b7391', '#d9960f', '#0b7391'];
 
 /** What the button says: at first, after n, all six eaten, and the same three in few words for a narrow page. */
 const SAY = {
