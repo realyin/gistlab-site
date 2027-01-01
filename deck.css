@@ -93,6 +93,7 @@ html[lang^=zh] .say{word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance
 .dock .more{justify-self:end;line-height:44px}.dock .more:hover{text-decoration:underline}.next{display:grid;place-items:center;width:50px;height:50px;border:0;border-radius:50%;background:#f0f0e7;color:var(--ink);cursor:pointer}.next svg{width:20px}.next:hover{background:#e6e5da}.last .next{visibility:hidden}
 .deck .top nav a:hover{color:inherit}
 
+.dock .papers{display:flex;gap:18px;white-space:nowrap}.dock .papers:hover{text-decoration:none}.dock .papers a:hover{text-decoration:underline}.slide .papers{display:none}
 @media (max-width:1000px) and (min-aspect-ratio:1/1){.dock>span{visibility:hidden}}
 /* Upright: the same five screens, one column. */
 @media (max-width:760px) and (min-height:481px),(max-aspect-ratio:1/1){
@@ -167,6 +168,8 @@ main #agent>div,main .slide .sense.listen{margin-block:auto}@media (max-width:76
 .extras li{display:grid;grid-template:auto auto 1fr/22px 1fr;column-gap:12px;padding:0 min(2.400cqw,28px)}.extras li+li{border-left:1px solid rgba(3,50,62,.12)}.extras svg{grid-row:1/4;width:22px;margin-top:1px;fill:none;stroke:#0b5f78;stroke-width:1.700;stroke-linecap:round;stroke-linejoin:round}.extras li>:not(svg){grid-column:2}
 .extras h3{font:600 16px/1.500 var(--ui);letter-spacing:0}.extras p{margin-top:2px;font-size:14px;line-height:1.550;color:#2f4a54}.extras :is(a,span){margin-top:5px;font:600 14px/1.500 var(--ui)}.extras a{position:relative;justify-self:start}.extras a::after{content:"";position:absolute;inset:-12px -14px}.extras span{font-weight:400;color:#2f4a54}
 @media (max-width:760px) and (min-height:481px),(max-aspect-ratio:1/1){.install{--i:min(15.500cqh,132px);gap:clamp(10px,2.600cqh,24px)}.slide .extras{grid-template-columns:1fr;max-width:560px;margin-bottom:clamp(12px,2.800cqh,30px);padding:2px 18px;border-radius:22px}.extras li{padding:clamp(6px,1.500cqh,16px) 0}.extras li+li{border:0;border-top:1px solid rgba(3,50,62,.12)}.slide .extras li{grid-template:auto auto/22px 1fr auto;column-gap:12px}.extras svg{grid-row:1/3}.extras p{grid-column:2/4!important;margin-top:0}.extras h3,.extras a{font-size:min(16px,4cqw);white-space:nowrap}.extras a{grid-area:1/3!important;align-self:center;margin-top:0;font-size:min(15px,3.700cqw)}.extras span{display:none}}
+/* The prices, privacy, terms and refunds: in the bar where there is room, otherwise under the last screen. */
+@media (max-width:1180px),(max-aspect-ratio:1/1){.slide .papers{display:flex;justify-content:center;flex-wrap:wrap;gap:0 18px;flex:none;margin:0 0 10px;font-size:14px;line-height:32px}.slide .papers a{color:#12303b}.dock .papers{display:none}.slide .extras{margin-bottom:8px}}
 @media (max-width:760px){.dock nav:has(a:nth-child(7)){gap:0}.dock nav:has(a:nth-child(7)) a{padding:0 min(1.550vw,20px);font-size:min(3.350vw,15px)}}
 @media (min-width:621px) and (max-aspect-ratio:1/1){.dock nav:has(a:nth-child(7)){max-width:640px}.dock nav:has(a:nth-child(7)) a{padding:0 14px}}
 @media (max-width:1040px) and (min-aspect-ratio:1/1){.dock nav:has(a:nth-child(7)) a{padding:0 min(1.500vw,20px)}.dock .more{white-space:nowrap}}

@@ -37,6 +37,24 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.readwhale.app/compare/"/>
   </url>
   <url>
+    <loc>https://www.readwhale.app/terms/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.readwhale.app/terms/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://www.readwhale.app/zh-tw/terms/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.readwhale.app/zh-cn/terms/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.readwhale.app/ja/terms/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.readwhale.app/ko/terms/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.readwhale.app/terms/"/>
+  </url>
+  <url>
+    <loc>https://www.readwhale.app/refunds/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.readwhale.app/refunds/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://www.readwhale.app/zh-tw/refunds/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.readwhale.app/zh-cn/refunds/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.readwhale.app/ja/refunds/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.readwhale.app/ko/refunds/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.readwhale.app/refunds/"/>
+  </url>
+  <url>
     <loc>https://www.readwhale.app/zh-tw/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.readwhale.app/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://www.readwhale.app/zh-tw/"/>
@@ -71,6 +89,24 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://www.readwhale.app/ja/compare/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://www.readwhale.app/ko/compare/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.readwhale.app/compare/"/>
+  </url>
+  <url>
+    <loc>https://www.readwhale.app/zh-tw/terms/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.readwhale.app/terms/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://www.readwhale.app/zh-tw/terms/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.readwhale.app/zh-cn/terms/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.readwhale.app/ja/terms/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.readwhale.app/ko/terms/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.readwhale.app/terms/"/>
+  </url>
+  <url>
+    <loc>https://www.readwhale.app/zh-tw/refunds/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.readwhale.app/refunds/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://www.readwhale.app/zh-tw/refunds/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.readwhale.app/zh-cn/refunds/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.readwhale.app/ja/refunds/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.readwhale.app/ko/refunds/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.readwhale.app/refunds/"/>
   </url>
   <url>
     <loc>https://www.readwhale.app/zh-cn/</loc>
@@ -109,6 +145,24 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.readwhale.app/compare/"/>
   </url>
   <url>
+    <loc>https://www.readwhale.app/zh-cn/terms/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.readwhale.app/terms/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://www.readwhale.app/zh-tw/terms/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.readwhale.app/zh-cn/terms/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.readwhale.app/ja/terms/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.readwhale.app/ko/terms/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.readwhale.app/terms/"/>
+  </url>
+  <url>
+    <loc>https://www.readwhale.app/zh-cn/refunds/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.readwhale.app/refunds/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://www.readwhale.app/zh-tw/refunds/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.readwhale.app/zh-cn/refunds/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.readwhale.app/ja/refunds/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.readwhale.app/ko/refunds/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.readwhale.app/refunds/"/>
+  </url>
+  <url>
     <loc>https://www.readwhale.app/ja/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.readwhale.app/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://www.readwhale.app/zh-tw/"/>
@@ -145,6 +199,24 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.readwhale.app/compare/"/>
   </url>
   <url>
+    <loc>https://www.readwhale.app/ja/terms/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.readwhale.app/terms/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://www.readwhale.app/zh-tw/terms/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.readwhale.app/zh-cn/terms/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.readwhale.app/ja/terms/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.readwhale.app/ko/terms/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.readwhale.app/terms/"/>
+  </url>
+  <url>
+    <loc>https://www.readwhale.app/ja/refunds/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.readwhale.app/refunds/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://www.readwhale.app/zh-tw/refunds/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.readwhale.app/zh-cn/refunds/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.readwhale.app/ja/refunds/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.readwhale.app/ko/refunds/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.readwhale.app/refunds/"/>
+  </url>
+  <url>
     <loc>https://www.readwhale.app/ko/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.readwhale.app/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://www.readwhale.app/zh-tw/"/>
@@ -179,6 +251,24 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://www.readwhale.app/ja/compare/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://www.readwhale.app/ko/compare/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.readwhale.app/compare/"/>
+  </url>
+  <url>
+    <loc>https://www.readwhale.app/ko/terms/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.readwhale.app/terms/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://www.readwhale.app/zh-tw/terms/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.readwhale.app/zh-cn/terms/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.readwhale.app/ja/terms/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.readwhale.app/ko/terms/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.readwhale.app/terms/"/>
+  </url>
+  <url>
+    <loc>https://www.readwhale.app/ko/refunds/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.readwhale.app/refunds/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://www.readwhale.app/zh-tw/refunds/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.readwhale.app/zh-cn/refunds/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.readwhale.app/ja/refunds/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.readwhale.app/ko/refunds/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.readwhale.app/refunds/"/>
   </url>
   <url>
     <loc>https://www.readwhale.app/en/support/</loc>
