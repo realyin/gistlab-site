@@ -1,5 +1,5 @@
 // The site's own anonymous counts (docs/site-count-2027-01.md): how many visits open the site, try a demo, see the prices, follow a link to the App Store. No cookie, no id; the server adds up numbers by day.
-// An ordinary script, not a module, so that it can read where to send from its own tag: <script src="count.js?v=217a4fea61" defer data-to="https://…/v1/site-counts">. Without data-to it does nothing.
+// An ordinary script, not a module, so that it can read where to send from its own tag: <script src="count.js?v=902c69175c" defer data-to="https://…/v1/site-counts">. Without data-to it does nothing.
 (() => {
   /** utm_source → the campaign's name in App Store Connect, once the owner has confirmed it there. Everything else stays ct=website. */
   const CT = {};
