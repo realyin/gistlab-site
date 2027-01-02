@@ -10,9 +10,9 @@ const INK = ['#0b7391', '#0b7391', '#e8654a', '#0b7391', '#d9960f', '#0b7391'];
 const SAY = {
   zh: ['點水面，餵牠一篇', (n) => `餵了 ${n} 篇，再來一篇`, '六種都吃到了！', '餵牠一篇', (n) => `餵了 ${n} 篇`, '全吃到了！'],
   'zh-CN': ['点水面，喂它一篇', (n) => `喂了 ${n} 篇，再来一篇`, '六种都吃到了！', '喂它一篇', (n) => `喂了 ${n} 篇`, '全吃到了！'],
-  en: ['Tap the water to feed it', (n) => `${n} eaten. One more?`, 'It has tried all six!', 'Feed it', (n) => `${n} eaten`, 'All six!'],
-  ja: ['水面をタップして、一本あげる', (n) => `${n} 本食べた。もう一本？`, '6 種類、全部食べた！', '一本あげる', (n) => `${n} 本食べた`, '全部食べた！'],
-  ko: ['물을 눌러 글을 먹여 주세요', (n) => `${n}개 먹었어요. 하나 더?`, '여섯 가지를 다 먹었어요!', '먹이 주기', (n) => `${n}개 먹었어요`, '다 먹었어요!'],
+  en: ['Tap to feed it', (n) => `${n} eaten. One more?`, 'It has tried all six!', 'Feed it', (n) => `${n} eaten`, 'All six!'],
+  ja: ['タップして餌やり', (n) => `${n} 本食べた。もう一本？`, '6 種類、全部食べた！', '一本あげる', (n) => `${n} 本食べた`, '全部食べた！'],
+  ko: ['탭해서 먹이 주기', (n) => `${n}개 먹었어요. 하나 더?`, '여섯 가지를 다 먹었어요!', '먹이 주기', (n) => `${n}개 먹었어요`, '다 먹었어요!'],
 }, words = SAY[document.documentElement.lang] ?? SAY.zh;
 
 /** The game in `host`, the box that holds the sea. step(): where the whale is now, given where it rests: [x, y, length, heading, bend]. */

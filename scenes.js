@@ -37,11 +37,17 @@ function rise(t) {
 }
 kinds.forEach((b, i) => b.addEventListener('click', () => { if (b.getAttribute('aria-pressed') === 'true') return; tags.classList.add('quick'); began = performance.now(); rise(i); }));
 quizzes.forEach((q) => $$('.n', q).forEach((b) => b.addEventListener('click', () => pull(q, b.dataset.n))));
-/** The Agent's screen: the question is written letter by letter. */
+/** The comparison's screen: the question is written letter by letter. */
 function asked() {
-  const q = $('.asks span'), text = q.textContent;
+  const q = $('.query span'), text = q.textContent;
   if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
   q.replaceChildren(...[...text].map((t, n, all) => { const e = document.createElement('em'); e.textContent = t; e.style.setProperty('--n', n / all.length); return e; })); setTimeout(() => { q.textContent = text; }, 1200);
 }
+// A number of its answer shows the line it stands on, and lights the source that line is from.
+const trio = $('.trio'), cues = $$('.cue', trio), proof = $$('.quoted', trio), given = $$('.given li', trio);
+const follow = (n) => { [...cues, ...proof].forEach((e) => e.classList.toggle('on', e.dataset.n === n)); cues.forEach((e) => e.setAttribute('aria-pressed', String(e.dataset.n === n)));
+  const from = $('.quoted.on .origin', trio).href, s = ['github.com', 'arxiv.org', 'youtube.com'].findIndex((h) => from.includes(h)); given.forEach((e, i) => e.classList.toggle('on', i === s)); };
+cues.forEach((e) => e.addEventListener('click', () => follow(e.dataset.n))); follow('1');
 /** Screen `i` was reached (`on`) or left. */
-export function scene(i, on) { if (i === 3 && on) asked(); if (i === 1 && on) placed(); if (i === 2) { tags.classList.remove('quick'); began = on ? performance.now() : Infinity; rise(0); } }
+const names = $$('.slide').map((s) => s.id);
+export function scene(i, on) { const name = names[i]; if (name === 'agent' && on) asked(); if (name === 'ask' && on) placed(); if (name === 'tags') { tags.classList.remove('quick'); began = on ? performance.now() : Infinity; rise(0); } }

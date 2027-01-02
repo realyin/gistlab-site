@@ -1,0 +1,34 @@
+/* The comparison, on the home page and the features page: three sources, one question, and an answer that can be followed back to each. Its words are a real answer (docs/site-home-2027-01.md). 1em is the card's own size. */
+.trio{display:flex;flex-direction:column;gap:3.100em;color:#12303b;text-align:left}.trio :where(ol,ul,p,h3){margin:0;padding:0;list-style:none}
+.given{display:grid;grid-template-columns:repeat(3,1fr);gap:1.100em}
+.given li{display:flex;align-items:center;gap:.85em;min-width:0;padding:.75em .9em;border-radius:1.150em;background:#fff;box-shadow:0 .1em .2em rgba(3,50,62,.07),0 .5em 1.400em rgba(3,50,62,.09);transition:box-shadow .25s}
+.given li.on{box-shadow:0 0 0 .2em #f2c84b,0 .5em 1.400em rgba(3,50,62,.12)}
+.given i{flex:none;display:grid;place-items:center;width:2.900em;height:2.900em;border-radius:.85em;background:#e6f1f4}.given svg{width:1.650em;fill:none;stroke:#0b7391;stroke-width:1.700;stroke-linecap:round;stroke-linejoin:round}.given .t-clip i{background:#fbe9e4}.given .t-clip svg{fill:#e8654a;stroke:#e8654a}
+.given p{min-width:0}.given small{display:block;font:500 .82em/1.400 var(--ui);color:#52656d}.given u{text-decoration:none}.given b{display:block;overflow:hidden;font:700 1em/1.400 var(--read);white-space:nowrap;text-overflow:ellipsis}
+.tank{position:relative;padding:2.350em 1em 1em;border-radius:1.900em;background:radial-gradient(34em 12em at 50% -1em,rgba(150,226,240,.75),transparent 75%),linear-gradient(165deg,#2a7f99,#17647f 48%,#1d7390);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),0 1.400em 3.600em rgba(10,72,98,.32)}
+.runs{position:absolute;left:0;bottom:calc(100% + .5em);width:100%;height:2.500em;overflow:visible;fill:none;stroke:#3f8fa8;stroke-width:1.800;stroke-linecap:round;opacity:.6}.runs path{vector-effect:non-scaling-stroke}
+.query{width:fit-content;max-width:100%;margin-inline:auto!important;padding:.5em 1.400em .55em!important;border-radius:2em;background:#fff;box-shadow:0 .5em 1.800em rgba(6,34,46,.28);font:600 1.150em/1.500 var(--ui)}.query span{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.query em{font-style:normal}
+.query svg{position:absolute;left:50%;top:0;width:2.700em;height:2.700em;padding:.54em;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle at 36% 30%,#fff,#e3ecf8 48%,#b9cbe6);box-shadow:0 0 0 .35em rgba(255,255,255,.3),0 0 2.300em .45em rgba(196,234,245,.85);fill:#3f5f9c}
+.out{display:grid;grid-template-columns:1fr 1.400fr 1.200fr;margin-top:.9em;border-radius:1.250em;background:#fff}
+.out>div{padding:1.150em 1.400em 1.200em}.apart{border-left:1px solid #e6e8e3}.trio .so{border-radius:0 1.250em 0 0;background:#eaf3f5}
+.out h3{font:600 .88em/1.400 var(--ui);color:#52656d}.out :is(p,li){font:450 1em/1.600 var(--ui)}.out>div>p{margin-top:.45em}.trio .so p{font:700 1.220em/1.500 var(--song);margin-top:.3em}
+.apart ul{margin-top:.45em!important}.apart li{display:grid;grid-template-columns:4.600em 1fr;gap:.5em;line-height:1.500}.apart li+li{margin-top:.3em}.apart b{font-weight:600;color:#0b7391;white-space:nowrap}
+.trio .cue{display:inline-grid;place-items:center;min-width:1.650em;height:1.650em;margin:0 .1em 0 .3em;padding:0;border:0;border-radius:.5em;background:#dde6f2;color:#3f5f8c;font:700 .74em/1 var(--ui);vertical-align:.1em;cursor:pointer;position:relative}.trio .cue::after{content:"";position:absolute;inset:-.7em -.25em}
+.trio .cue:hover{background:#c9d8ec}.trio .cue.on{background:#f2c84b;color:#12303b}.trio i.cue{width:auto;cursor:inherit;font-style:normal}
+.out>.proof{grid-column:1/-1;display:grid;padding-block:.95em 1.050em;border-top:1px solid #e6e8e3}
+.quoted{grid-area:1/1;display:flex;align-items:baseline;justify-content:space-between;gap:1.600em;visibility:hidden}.quoted.on{visibility:visible}
+.proof q{flex:1;font:400 1.020em/1.550 var(--read);quotes:none}.proof mark{padding:.08em .1em;border-radius:.2em;background:#fbe7a2;color:inherit}
+.proof .origin{flex:none;max-width:17em;font:500 .84em/1.500 var(--ui);color:#52656d;text-align:right;text-wrap:balance}.proof a.origin{text-decoration:underline;text-decoration-color:rgba(18,48,59,.25);text-underline-offset:.25em}.proof a.origin:hover{color:#0b7391}
+html[lang^=zh] .out{word-break:keep-all;overflow-wrap:anywhere}html[lang=ja] .out{word-break:auto-phrase}html[lang=ko] .out{word-break:keep-all}
+@container (max-width:760px){
+.trio{gap:2.300em}.given{gap:.5em}.given li{justify-content:center;gap:.45em;padding:.5em .4em;border-radius:.95em}.given i{width:1.900em;height:1.900em;border-radius:.6em}.given svg{width:1.250em}.given :is(b,u){display:none}.given small{font-size:.9em;white-space:nowrap}
+.runs{height:1.700em;bottom:calc(100% + .3em)}.tank{padding:1.900em .65em .65em;border-radius:1.700em}.query{padding:.45em 1em .5em!important;font-size:1em}.query svg{width:2.500em;height:2.500em}
+.out{grid-template-columns:minmax(0,1fr);margin-top:.65em}.out>div{padding:.6em .95em .65em}.trio .cue{margin:0 .05em 0 .2em}.out h3{font-size:.82em}.out>div>p,.apart ul{margin-top:.1em!important}.out :is(p,li){line-height:1.480}.apart{border:0;border-top:1px solid #e6e8e3}.apart li{grid-template-columns:auto 1fr;gap:.55em}.apart li+li{margin-top:.1em}.trio .so{border-radius:0}.trio .so p{margin-top:.1em;font-size:1.100em;line-height:1.430}
+.out>.proof{grid-template-columns:minmax(0,1fr);padding-block:.65em .7em}.quoted{display:block}.proof q{display:block;font-size:.96em;line-height:1.450}.proof .origin{display:block;max-width:none;margin-top:.25em;text-align:left}
+}
+/* On the features page the card is one of the pictures. */
+.versed .trio{width:90%;font-size:2.450cqw;gap:2.500em}@container (max-width:480px){.versed .trio{width:93%;font-size:2.620cqw}}
+/* The home page: the sources come first, then the question, then the answer part by part, within three seconds. */
+@media (prefers-reduced-motion:no-preference){#agent .given li{animation:arrive .5s calc(var(--s,0)*.1s) cubic-bezier(.2,.8,.2,1) both}#agent li[data-s="1"]{--s:1}#agent li[data-s="2"]{--s:2}#agent .tank{animation:arrive .5s .35s cubic-bezier(.2,.8,.2,1) both}#agent .runs{animation:run .5s .75s both}#agent .query em{animation:come .01s calc(.6s + var(--n)*.55s) both}#agent .out{animation:come .35s 1.300s both}#agent .out>div{animation:come .4s calc(1.500s + var(--i)*.3s) both}}
+@keyframes run{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}@keyframes come{from{opacity:0}}@keyframes arrive{from{opacity:0;transform:translateY(1.400em)}}
+.wait#agent .trio *{animation:none!important}.wait#agent .trio{opacity:0}

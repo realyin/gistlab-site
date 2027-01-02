@@ -1,0 +1,11 @@
+/* Only the comparison and the features page. What a reader wants to do, ReadWhale's way beside it, and the other kinds of tool in quiet lines. */
+.uses{padding-top:min(16vh,136px)}.uses h2,.yours h2{margin-bottom:32px}
+.use{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 56px;padding:36px 0;border-top:1px solid var(--rule)}
+.use h3{font-size:clamp(22px,1.900vw,27px);line-height:1.4}.ours p{max-width:31em;margin-top:16px}.ours b{display:flex;align-items:center;gap:8px;margin-bottom:4px;font-weight:600}.ours img{border-radius:6px}
+.use dl>div{padding:0 0 16px}.use dl>div:last-child{padding-bottom:0}.use dt,.use dd{font-size:16px;line-height:1.65}.uses>.small{padding-top:20px;border-top:1px solid var(--rule)}
+/* The six steps: the name of the step, then what it is about. */
+.steps summary b{flex:none;min-width:5.500em;font:inherit}.steps summary span{flex:1;color:var(--soft);font:16px/1.5 var(--ui)}
+.yours{padding-top:40px;padding-bottom:min(14vh,120px)}.yours dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px;margin-bottom:24px}.yours dl>div{padding:22px 0;border-top:1px solid var(--rule)}.yours dd{margin-top:4px;font-size:16px;line-height:1.75}.yours .small a{color:var(--link)}
+@media (max-width:760px){.uses{padding-top:56px}.uses h2,.yours h2{margin-bottom:20px}.use{grid-template-columns:minmax(0,1fr);gap:24px;padding:28px 0}.steps summary{flex-wrap:wrap;gap:0 16px}.steps summary b{flex:1}.steps summary span{order:1;flex-basis:100%;font-size:15px}.yours{padding-top:16px;padding-bottom:64px}.yours dl{grid-template-columns:minmax(0,1fr)}.yours dl>div{padding:18px 0}}
+/* The narrowest phones: a long word in the table breaks instead of leaving its cell. */
+.versus td{overflow-wrap:anywhere}
